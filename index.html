@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Agency HQ — 3D Office</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="loading"><div class="spin"></div><p>Building your office…</p></div>
+
+  <header class="hud top-left">
+    <div class="logo">◆</div>
+    <div>
+      <h1 id="brand">AI AGENCY HQ</h1>
+      <p><span class="live"></span> Live · AI agents at work <em>(demo data)</em></p>
+    </div>
+  </header>
+
+  <div class="hud top-right">
+    <div class="group">
+      <button data-time="sunset">🌇 Sunset</button>
+      <button data-time="day">☀️ Day</button>
+      <button data-time="night">🌃 Night</button>
+    </div>
+    <div class="group">
+      <button data-q="high">Ultra</button>
+      <button data-q="medium">Medium</button>
+      <button data-q="low">Low</button>
+    </div>
+    <button id="walk" class="walkbtn">🚶 Walk mode</button>
+  </div>
+
+  <aside id="panel" class="hud panel"></aside>
+
+  <section class="hud feed-wrap">
+    <h4>Team activity</h4>
+    <ul id="feed"></ul>
+  </section>
+
+  <nav class="hud dock">
+    <button data-view="overview">🏢 Overview</button>
+    <button data-view="fb"><i style="background:#1877F2"></i>Facebook Buyer</button>
+    <button data-view="tt"><i style="background:#FE2C55"></i>TikTok Buyer</button>
+    <button data-view="tech"><i style="background:#22c55e"></i>Technician</button>
+    <button data-view="mgr"><i style="background:#f5b301"></i>Manager</button>
+    <button data-view="ceo"><i style="background:#c084fc"></i>My Office</button>
+    <button data-view="ceoDesk">🪑 My Desk View</button>
+    <button data-view="city">🌆 City View</button>
+  </nav>
+
+  <div class="walk-help">WASD to walk · Shift to run · Mouse to look · Esc to exit</div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
