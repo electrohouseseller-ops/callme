@@ -362,7 +362,7 @@ $('#walk').addEventListener('click', () => {
   fly = null; follow = null;
   camera.position.set(0, 1.65, 9);
   camera.lookAt(0, 1.4, 0);
-  walk.lock();
+  try { walk.lock(); } catch (e) { /* pointer lock refused */ }
 });
 walk.addEventListener('lock', () => { controls.enabled = false; document.body.classList.add('walking'); });
 walk.addEventListener('unlock', () => {
