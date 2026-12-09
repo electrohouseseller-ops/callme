@@ -1,6 +1,7 @@
 // Live (demo) data for the agents + drawing of every monitor screen.
 import * as THREE from 'three';
 import { makeCanvas } from './textures.js';
+import { REAL } from './realdata.js';
 
 export const COMPANY = 'AI AGENCY HQ';
 
@@ -15,19 +16,18 @@ export const AGENTS = {
 const R = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[(Math.random() * arr.length) | 0];
 const money = (n) => '$' + Math.round(n).toLocaleString('en-US');
+// currency-aware: USD as $1,234, anything else as 1,234 MAD
+export const cur = (n, c = 'USD') => (c === 'USD' ? money(n) : Math.round(n).toLocaleString('en-US') + ' ' + c);
+const fit = (g, s, max) => { if (g.measureText(s).width <= max) return s; while (s.length > 1 && g.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; };
 
-function channel(spend, roas, names) {
-  return {
-    spend, revenue: spend * roas, roas, cpa: R(14, 22), ctr: R(1.4, 2.6),
-    history: Array.from({ length: 40 }, (_, i) => spend * roas * (0.6 + i / 80 + Math.random() * 0.08)),
-    campaigns: names.map((n) => ({ name: n, roas: R(1.6, 4.4), budget: Math.round(R(80, 600)), on: Math.random() > 0.15 })),
-    task: 'Analysing campaigns',
-  };
+function channel(r) {
+  return { ...r, history: r.dailyRevenue, campaigns: r.campaigns.map((c) => ({ ...c })), task: 'Reviewing last 7 days' };
 }
 
 export const state = {
-  fb: channel(1840, 3.2, ['Prospecting — Broad', 'Retargeting 7d', 'Lookalike 3%', 'Advantage+ Shopping']),
-  tt: channel(1260, 2.7, ['Spark Ads — UGC', 'Smart+ Catalog', 'Interest — 18-34', 'Retargeting Video']),
+  fb: channel(REAL.fb),
+  tt: channel(REAL.tt),
+  period: REAL.period,
   tech: {
     sites: [
       { name: 'mystore.com', ms: 182, up: 99.99, ok: true },
@@ -50,20 +50,23 @@ const LOG_LINES = [
 for (let i = 0; i < 14; i++) state.tech.logs.push(pick(LOG_LINES));
 
 // ---------------------------------------------------------------- events
+const top = (k) => [...state[k].campaigns].sort((a, b) => b.roas - a.roas)[0];
+const big = (k) => [...state[k].campaigns].sort((a, b) => b.spend - a.spend)[0];
+const low = (k) => [...state[k].campaigns].sort((a, b) => a.roas - b.roas)[0];
 const EVENTS = {
   fb: [
-    (s) => { const c = pick(s.fb.campaigns); c.budget = Math.round(c.budget * 1.2); return `Scaled "${c.name}" budget +20% (ROAS ${c.roas.toFixed(1)}x)`; },
-    () => 'Launched creative test: 3 hooks × 2 audiences',
-    (s) => `Paused 2 ads with CPA above target ($${(s.fb.cpa + 9).toFixed(0)})`,
-    () => 'Duplicated winning ad set into new Lookalike',
-    () => 'Refreshed ad copy — CTR up 0.4%',
+    (s) => `Best ROAS this week: "${top('fb').name}" at ${top('fb').roas.toFixed(2)}x`,
+    (s) => `Biggest spender: "${big('fb').name}" — ${cur(big('fb').spend)} for ${big('fb').purchases} purchases`,
+    (s) => `7-day total: ${cur(s.fb.spend)} spent → ${cur(s.fb.revenue)} in purchases (${s.fb.roas.toFixed(2)}x)`,
+    (s) => `Cost per purchase this week: ${cur(s.fb.cpa)} across ${s.fb.purchases} purchases`,
+    (s) => `Weakest of the top 4: "${low('fb').name}" at ${low('fb').roas.toFixed(2)}x`,
   ],
   tt: [
-    () => `Spark Ad hit ${R(28, 41).toFixed(0)}% hook rate — scaling`,
-    () => 'Ad fatigue detected — rotating 4 new UGC videos',
-    (s) => { const c = pick(s.tt.campaigns); c.budget = Math.round(c.budget * 1.15); return `Raised "${c.name}" budget +15%`; },
-    () => 'New trending sound applied to top creative',
-    () => `Lowered bid cap to $${R(9, 14).toFixed(2)}`,
+    (s) => `Best ROAS this week: "${top('tt').name}" at ${top('tt').roas.toFixed(2)}x`,
+    (s) => `"${low('tt').name}" is at ${low('tt').roas.toFixed(2)}x ROAS — below break-even`,
+    (s) => `7-day total: ${cur(s.tt.spend, 'MAD')} spent → ${cur(s.tt.revenue, 'MAD')} (${s.tt.roas.toFixed(2)}x)`,
+    (s) => `Biggest spender: "${big('tt').name}" — ${cur(big('tt').spend, 'MAD')}`,
+    (s) => `${s.tt.accounts[0].name}: ${s.tt.accounts[0].roas.toFixed(2)}x vs ${s.tt.accounts[1].name}: ${s.tt.accounts[1].roas.toFixed(2)}x`,
   ],
   tech: [
     (s) => { const st = pick(s.tech.sites); const old = st.ms; st.ms = Math.round(old * 0.6); return `Sped up ${st.name}: ${old}ms → ${st.ms}ms`; },
@@ -74,8 +77,8 @@ const EVENTS = {
   ],
 };
 const MGR_REVIEW = {
-  fb: ['Checked FB Buyer — ROAS on target, approved +20% budget', 'FB Buyer: kill losers faster, keep testing hooks', 'Approved new FB creative batch'],
-  tt: ['Checked TikTok Buyer — hook rates strong, keep scaling', 'TikTok Buyer: need 5 fresh UGC videos by tomorrow', 'Approved TikTok Smart+ test'],
+  fb: [`Checked FB Buyer — ${REAL.fb.roas.toFixed(2)}x ROAS over 7 days`, `FB Buyer: "${REAL.fb.campaigns[0].name}" is carrying the week`, 'FB Buyer: watch the weaker campaigns closely'],
+  tt: [`Checked TikTok Buyer — ${REAL.tt.roas.toFixed(2)}x ROAS over 7 days`, `TikTok Buyer: "${REAL.tt.campaigns[2].name}" is losing money (${REAL.tt.campaigns[2].roas}x)`, `TikTok Buyer: "${REAL.tt.campaigns[0].name}" is the winner`],
   tech: ['Checked Technician — all sites green', 'Technician: prioritise checkout speed', 'Approved landing page deploy'],
 };
 
@@ -100,7 +103,7 @@ export function pushFeed(agent, text) {
 
 // ---------------------------------------------------------------- ticking
 export function tickData() {
-  for (const k of ['fb', 'tt']) {
+  for (const k of []) { // ad numbers are a real snapshot: never randomised
     const c = state[k];
     const ds = R(2, 9);
     c.roas = Math.max(1.4, Math.min(4.8, c.roas + R(-0.04, 0.045)));
@@ -119,14 +122,13 @@ export function tickData() {
   t.logs.push(`[${new Date().toLocaleTimeString('en-GB')}] ${pick(LOG_LINES)}`);
   if (t.logs.length > 40) t.logs.shift();
   if (Math.random() < 0.08) state.mgr.approvals++;
-  state.revenueHistory.push(totals().revenue);
-  if (state.revenueHistory.length > 80) state.revenueHistory.shift();
+
 }
 
+// Facebook (USD) and TikTok (MAD) are reported separately: different currencies.
 export function totals() {
-  const spend = state.fb.spend + state.tt.spend;
-  const revenue = state.fb.revenue + state.tt.revenue;
-  return { spend, revenue, profit: revenue - spend, roas: revenue / spend };
+  const f = state.fb, t = state.tt;
+  return { fb: { spend: f.spend, revenue: f.revenue, roas: f.roas }, tt: { spend: t.spend, revenue: t.revenue, roas: t.roas } };
 }
 
 // ---------------------------------------------------------------- drawing helpers
@@ -141,9 +143,10 @@ function txt(g, s, x, y, size, color, weight = 'normal', align = 'left', font = 
 }
 function kpi(g, x, y, w, h, label, value, bg, fg, sub, subColor = '#16a34a') {
   g.fillStyle = bg; rr(g, x, y, w, h, 8); g.fill();
-  txt(g, label, x + 10, y + 20, 13, fg + 'aa');
-  txt(g, value, x + 10, y + 48, 24, fg, 'bold');
-  if (sub) txt(g, sub, x + 10, y + h - 9, 11, subColor, 'bold');
+  txt(g, label, x + 10, y + 18, 12, fg + 'aa');
+  g.font = 'bold 22px "Segoe UI", Arial';
+  txt(g, fit(g, value, w - 16), x + 10, y + 42, 22, fg, 'bold');
+  if (sub) txt(g, sub, x + 10, y + h - 6, 11, subColor, 'bold');
 }
 function line(g, data, x, y, w, h, color, fill) {
   const min = Math.min(...data), max = Math.max(...data) || 1, span = max - min || 1;
@@ -169,90 +172,100 @@ const DRAW = {
     g.fillStyle = '#1877F2'; g.fillRect(0, 0, w, 40);
     txt(g, 'f', 14, 31, 30, '#fff', 'bold');
     txt(g, 'Ads Manager · Campaigns', 40, 27, 17, '#fff', 'bold');
-    txt(g, 'Today', w - 14, 27, 14, '#dbe7ff', 'normal', 'right');
+    txt(g, 'Last 7 days', w - 14, 27, 14, '#dbe7ff', 'normal', 'right');
     const kw = (w - 50) / 4;
-    kpi(g, 10, 50, kw, 66, 'Amount spent', money(s.spend), '#fff', '#1c1e21', 'pacing ✓', '#65676b');
-    kpi(g, 20 + kw, 50, kw, 66, 'Purchase value', money(s.revenue), '#fff', '#1c1e21', '▲ ' + R(8, 14).toFixed(1) + '%');
-    kpi(g, 30 + kw * 2, 50, kw, 66, 'ROAS', s.roas.toFixed(2) + 'x', '#fff', '#1c1e21', s.roas > 2.5 ? 'above target' : 'below target', s.roas > 2.5 ? '#16a34a' : '#dc2626');
-    kpi(g, 40 + kw * 3, 50, kw, 66, 'Cost / purchase', '$' + s.cpa.toFixed(2), '#fff', '#1c1e21', 'CTR ' + s.ctr.toFixed(2) + '%', '#65676b');
+    kpi(g, 10, 50, kw, 66, 'Amount spent', cur(s.spend), '#fff', '#1c1e21', s.accounts.length + ' accounts', '#65676b');
+    kpi(g, 20 + kw, 50, kw, 66, 'Purchase value', cur(s.revenue), '#fff', '#1c1e21', s.purchases + ' purchases');
+    kpi(g, 30 + kw * 2, 50, kw, 66, 'ROAS', s.roas.toFixed(2) + 'x', '#fff', '#1c1e21', s.roas >= 2 ? 'profitable' : 'watch', s.roas >= 2 ? '#16a34a' : '#dc2626');
+    kpi(g, 40 + kw * 3, 50, kw, 66, 'Cost / purchase', '$' + s.cpa.toFixed(2), '#fff', '#1c1e21', 'per purchase', '#65676b');
     g.fillStyle = '#fff'; rr(g, 10, 126, w - 20, 92, 8); g.fill();
-    line(g, s.history, 22, 136, w - 44, 72, '#1877F2', 'rgba(24,119,242,0.35)');
+    txt(g, 'Purchase value per day', 20, 142, 11, '#65676b');
+    line(g, s.history, 22, 148, w - 44, 60, '#1877F2', 'rgba(24,119,242,0.35)');
     s.campaigns.forEach((c, i) => {
       const y = 228 + i * 35;
       g.fillStyle = i % 2 ? '#fff' : '#f7f8fa'; g.fillRect(10, y, w - 20, 33);
       g.fillStyle = c.on ? '#1877F2' : '#bcc0c4'; rr(g, 18, y + 10, 26, 14, 7); g.fill();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(c.on ? 37 : 25, y + 17, 5, 0, 7); g.fill();
-      txt(g, c.name, 54, y + 22, 14, '#1c1e21', '600');
-      txt(g, '$' + c.budget + '/day', w - 150, y + 22, 13, '#65676b', 'normal', 'right');
-      txt(g, c.roas.toFixed(2) + 'x', w - 20, y + 22, 14, c.roas > 2.5 ? '#16a34a' : '#dc2626', 'bold', 'right');
+      g.font = '600 14px "Segoe UI", Arial';
+      txt(g, fit(g, c.name, w - 280), 54, y + 22, 14, '#1c1e21', '600');
+      txt(g, cur(c.spend), w - 90, y + 22, 13, '#65676b', 'normal', 'right');
+      txt(g, c.roas.toFixed(2) + 'x', w - 20, y + 22, 14, c.roas >= 2 ? '#16a34a' : '#dc2626', 'bold', 'right');
     });
   },
-  fbSide(g, w, h, t) {
+  fbSide(g, w, h) {
+    const s = state.fb;
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#1877F2'; g.fillRect(0, 0, w, 40);
-    txt(g, 'Creative performance', 14, 27, 17, '#fff', 'bold');
-    const cols = 3, cw = (w - 40) / cols, ch = (h - 70) / 2;
-    const hues = [210, 330, 30, 160, 260, 10];
-    for (let i = 0; i < 6; i++) {
-      const x = 10 + (i % cols) * (cw + 10), y = 50 + ((i / cols) | 0) * (ch + 10);
-      const gr = g.createLinearGradient(x, y, x + cw, y + ch);
-      gr.addColorStop(0, `hsl(${hues[i] + Math.sin(t + i) * 10},70%,55%)`);
-      gr.addColorStop(1, `hsl(${hues[i] + 40},70%,30%)`);
-      g.fillStyle = gr; rr(g, x, y, cw, ch - 26, 6); g.fill();
-      g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc(x + cw / 2, y + (ch - 26) / 2, 14, 0, 7); g.fill();
-      g.fillStyle = '#111'; g.beginPath(); g.moveTo(x + cw / 2 - 4, y + (ch - 26) / 2 - 7); g.lineTo(x + cw / 2 + 7, y + (ch - 26) / 2); g.lineTo(x + cw / 2 - 4, y + (ch - 26) / 2 + 7); g.fill();
-      const ctr = (1.2 + ((i * 37) % 17) / 10 + Math.sin(t * 0.2 + i) * 0.1).toFixed(2);
-      txt(g, `Ad ${i + 1} · CTR ${ctr}%`, x + 4, y + ch - 8, 13, '#1c1e21', '600');
-    }
+    txt(g, 'Ad accounts · last 7 days', 14, 27, 17, '#fff', 'bold');
+    s.accounts.forEach((a, i) => {
+      const y = 52 + i * 112;
+      g.fillStyle = '#f0f2f5'; rr(g, 10, y, w - 20, 102, 10); g.fill();
+      g.font = 'bold 17px "Segoe UI", Arial';
+      txt(g, fit(g, a.name, w - 150), 24, y + 28, 17, '#1c1e21', 'bold');
+      txt(g, a.roas.toFixed(2) + 'x', w - 24, y + 30, 24, a.roas >= 2 ? '#16a34a' : '#dc2626', 'bold', 'right');
+      const cols = [['Spent', cur(a.spend)], ['Purchase value', cur(a.revenue)], ['Purchases', a.purchases], ['CTR', a.ctr.toFixed(2) + '%']];
+      cols.forEach(([k, v], j) => {
+        const x = 24 + j * ((w - 48) / 4);
+        txt(g, k, x, y + 60, 12, '#65676b');
+        txt(g, String(v), x, y + 84, 17, '#1c1e21', 'bold');
+      });
+    });
+    txt(g, 'Real data · ' + state.period, 14, h - 14, 12, '#65676b');
   },
   ttMain(g, w, h) {
-    const s = state.tt;
+    const s = state.tt, C = s.currency;
     g.fillStyle = '#0f0f12'; g.fillRect(0, 0, w, h);
     const gr = g.createLinearGradient(0, 0, w, 0);
     gr.addColorStop(0, '#25F4EE'); gr.addColorStop(1, '#FE2C55');
     g.fillStyle = gr; g.fillRect(0, 0, w, 4);
     txt(g, '♪ TikTok Ads Manager', 14, 32, 18, '#fff', 'bold');
-    txt(g, 'LIVE', w - 14, 32, 14, '#FE2C55', 'bold', 'right');
+    txt(g, 'Last 7 days · ' + C, w - 14, 32, 13, '#FE2C55', 'bold', 'right');
     const kw = (w - 50) / 4;
-    kpi(g, 10, 46, kw, 66, 'Cost', money(s.spend), '#1c1c22', '#ffffff', 'on pace', '#25F4EE');
-    kpi(g, 20 + kw, 46, kw, 66, 'Revenue', money(s.revenue), '#1c1c22', '#ffffff', '▲ ' + R(5, 12).toFixed(1) + '%', '#25F4EE');
-    kpi(g, 30 + kw * 2, 46, kw, 66, 'ROAS', s.roas.toFixed(2) + 'x', '#1c1c22', '#ffffff', s.roas > 2.2 ? 'scaling' : 'watch', s.roas > 2.2 ? '#25F4EE' : '#FE2C55');
-    kpi(g, 40 + kw * 3, 46, kw, 66, 'CPA', '$' + s.cpa.toFixed(2), '#1c1c22', '#ffffff', 'CTR ' + s.ctr.toFixed(2) + '%', '#aaa');
-    const bars = s.history.slice(-24);
-    const max = Math.max(...bars), min = Math.min(...bars) * 0.9;
+    kpi(g, 10, 46, kw, 66, 'Cost', cur(s.spend, C), '#1c1c22', '#ffffff', s.accounts.length + ' accounts', '#aaa');
+    kpi(g, 20 + kw, 46, kw, 66, 'Payments value', cur(s.revenue, C), '#1c1c22', '#ffffff', s.purchases + ' payments', '#25F4EE');
+    kpi(g, 30 + kw * 2, 46, kw, 66, 'ROAS', s.roas.toFixed(2) + 'x', '#1c1c22', '#ffffff', s.roas >= 2 ? 'profitable' : 'watch', s.roas >= 2 ? '#25F4EE' : '#FE2C55');
+    kpi(g, 40 + kw * 3, 46, kw, 66, 'Cost / payment', cur(s.cpa, C), '#1c1c22', '#ffffff', 'per payment', '#aaa');
+    const bars = s.history, max = Math.max(...bars) || 1;
+    txt(g, 'Payments value per day', 14, 132, 11, '#999');
     bars.forEach((v, i) => {
-      const bw = (w - 30) / bars.length, bh = ((v - min) / (max - min || 1)) * 90 + 6;
+      const bw = (w - 30) / bars.length, bh = (v / max) * 80 + 2;
       g.fillStyle = i % 2 ? '#25F4EE' : '#FE2C55';
-      g.fillRect(14 + i * bw, 220 - bh, bw - 4, bh);
+      g.fillRect(14 + i * bw, 222 - bh, bw - 6, bh);
     });
     s.campaigns.forEach((c, i) => {
       const y = 232 + i * 34;
       g.fillStyle = '#1c1c22'; rr(g, 10, y, w - 20, 30, 6); g.fill();
-      g.fillStyle = c.on ? '#25F4EE' : '#555'; g.beginPath(); g.arc(24, y + 15, 5, 0, 7); g.fill();
-      txt(g, c.name, 38, y + 20, 14, '#eee', '600');
-      txt(g, '$' + c.budget + '/d', w - 110, y + 20, 13, '#999', 'normal', 'right');
-      txt(g, c.roas.toFixed(2) + 'x', w - 20, y + 20, 14, c.roas > 2.2 ? '#25F4EE' : '#FE2C55', 'bold', 'right');
+      g.fillStyle = c.roas >= 2 ? '#25F4EE' : '#FE2C55'; g.beginPath(); g.arc(24, y + 15, 5, 0, 7); g.fill();
+      g.font = '600 14px "Segoe UI", Arial';
+      txt(g, fit(g, c.name, w - 260), 38, y + 20, 14, '#eee', '600');
+      txt(g, cur(c.spend, C), w - 80, y + 20, 13, '#999', 'normal', 'right');
+      txt(g, c.roas.toFixed(2) + 'x', w - 20, y + 20, 14, c.roas >= 2 ? '#25F4EE' : '#FE2C55', 'bold', 'right');
     });
   },
   ttSide(g, w, h, t) {
+    const s = state.tt, C = s.currency;
     g.fillStyle = '#0f0f12'; g.fillRect(0, 0, w, h);
-    const pw = h * 0.5, px = 24, py = 16, ph = h - 32;
-    g.fillStyle = '#000'; rr(g, px - 6, py - 6, pw + 12, ph + 12, 22); g.fill();
+    const pw = h * 0.42, px = 18, py = 16, ph = h - 32;
+    g.fillStyle = '#000'; rr(g, px - 5, py - 5, pw + 10, ph + 10, 20); g.fill();
     const gr = g.createLinearGradient(0, py, 0, py + ph);
     gr.addColorStop(0, `hsl(${(t * 30) % 360},80%,55%)`); gr.addColorStop(1, `hsl(${(t * 30 + 120) % 360},80%,35%)`);
-    g.fillStyle = gr; rr(g, px, py, pw, ph, 16); g.fill();
-    txt(g, 'UGC #' + (((t / 6) | 0) % 9 + 1), px + 12, py + ph - 40, 15, '#fff', 'bold');
-    txt(g, '♪ trending sound', px + 12, py + ph - 18, 12, '#fff');
-    for (let i = 0; i < 3; i++) { g.fillStyle = 'rgba(255,255,255,0.85)'; g.beginPath(); g.arc(px + pw - 20, py + 120 + i * 46, 13, 0, 7); g.fill(); }
+    g.fillStyle = gr; rr(g, px, py, pw, ph, 14); g.fill();
+    g.font = 'bold 14px "Segoe UI", Arial';
+    txt(g, fit(g, s.campaigns[0].name, pw - 20), px + 10, py + ph - 36, 14, '#fff', 'bold');
+    txt(g, 'top campaign', px + 10, py + ph - 16, 12, '#fff');
     g.fillStyle = 'rgba(255,255,255,0.4)'; g.fillRect(px, py + ph - 4, pw * ((t % 6) / 6), 4);
-    const x0 = px + pw + 30;
-    txt(g, 'Creative stats', x0, 44, 18, '#fff', 'bold');
-    const stats = [['Hook rate', (30 + Math.sin(t * 0.3) * 5).toFixed(1) + '%'], ['Hold rate', (18 + Math.sin(t * 0.25) * 3).toFixed(1) + '%'],
-      ['CTR', state.tt.ctr.toFixed(2) + '%'], ['Spark Ads', '6 active'], ['Status', 'Scaling ▲']];
-    stats.forEach(([k, v], i) => {
-      txt(g, k, x0, 90 + i * 52, 14, '#999');
-      txt(g, v, x0, 114 + i * 52, 22, i % 2 ? '#25F4EE' : '#FE2C55', 'bold');
+    const x0 = px + pw + 22;
+    txt(g, 'Ad accounts', x0, 36, 17, '#fff', 'bold');
+    s.accounts.forEach((a, i) => {
+      const y = 52 + i * 150;
+      g.fillStyle = '#1c1c22'; rr(g, x0 - 8, y, w - x0 - 4, 140, 10); g.fill();
+      g.font = 'bold 15px "Segoe UI", Arial';
+      txt(g, fit(g, a.name, w - x0 - 24), x0 + 4, y + 26, 15, '#fff', 'bold');
+      txt(g, a.roas.toFixed(2) + 'x ROAS', x0 + 4, y + 60, 24, a.roas >= 2 ? '#25F4EE' : '#FE2C55', 'bold');
+      txt(g, 'Cost ' + cur(a.spend, C), x0 + 4, y + 88, 13, '#bbb');
+      txt(g, a.purchases + ' payments · CTR ' + a.ctr.toFixed(2) + '%', x0 + 4, y + 110, 13, '#bbb');
     });
+    txt(g, 'Real data · ' + state.period, x0, h - 12, 11, '#888');
   },
   techLogs(g, w, h) {
     g.fillStyle = '#05080a'; g.fillRect(0, 0, w, h);
@@ -292,50 +305,54 @@ const DRAW = {
   },
   mgrMain(g, w, h) {
     g.fillStyle = '#111318'; g.fillRect(0, 0, w, h);
-    txt(g, 'Team overview', 14, 32, 20, '#fff', 'bold');
-    txt(g, `Approvals pending: ${state.mgr.approvals}`, w - 14, 32, 14, '#f5b301', 'bold', 'right');
+    txt(g, 'Team overview · last 7 days', 14, 32, 19, '#fff', 'bold');
+    txt(g, `Approvals pending: ${state.mgr.approvals}`, w - 14, 32, 13, '#f5b301', 'bold', 'right');
     const rows = [
-      ['fb', 'Facebook Buyer', state.fb.roas.toFixed(2) + 'x ROAS', money(state.fb.revenue)],
-      ['tt', 'TikTok Buyer', state.tt.roas.toFixed(2) + 'x ROAS', money(state.tt.revenue)],
-      ['tech', 'Technician', state.tech.sites.length + ' sites up', 'avg ' + Math.round(state.tech.sites.reduce((a, s) => a + s.ms, 0) / state.tech.sites.length) + 'ms'],
+      ['fb', 'Facebook Buyer', state.fb.roas.toFixed(2) + 'x ROAS', cur(state.fb.spend) + ' → ' + cur(state.fb.revenue)],
+      ['tt', 'TikTok Buyer', state.tt.roas.toFixed(2) + 'x ROAS', cur(state.tt.spend, 'MAD') + ' → ' + cur(state.tt.revenue, 'MAD')],
+      ['tech', 'Technician (demo)', state.tech.sites.length + ' sites up', 'avg ' + Math.round(state.tech.sites.reduce((a, s) => a + s.ms, 0) / state.tech.sites.length) + 'ms'],
     ];
     rows.forEach(([k, n, a, b], i) => {
       const y = 52 + i * 70;
       g.fillStyle = '#1b1e25'; rr(g, 10, y, w - 20, 60, 8); g.fill();
       g.fillStyle = AGENTS[k].color; g.fillRect(10, y, 6, 60);
       txt(g, n, 28, y + 26, 17, '#fff', 'bold');
-      txt(g, state[k].task.slice(0, 44), 28, y + 48, 12, '#9aa0aa');
+      g.font = '12px "Segoe UI", Arial';
+      txt(g, fit(g, state[k].task, w - 260), 28, y + 48, 12, '#9aa0aa');
       txt(g, a, w - 20, y + 26, 16, '#4ade80', 'bold', 'right');
       txt(g, b, w - 20, y + 48, 13, '#ddd', 'normal', 'right');
     });
     txt(g, `Reviews today: ${state.mgr.reviewed}`, 14, h - 18, 14, '#9aa0aa');
   },
-  ceoTV(g, w, h, t) {
-    const T = totals();
+  ceoTV(g, w, h) {
+    const f = state.fb, t = state.tt;
     const bg = g.createLinearGradient(0, 0, w, h);
     bg.addColorStop(0, '#0b1020'); bg.addColorStop(1, '#1a0f2a');
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
-    txt(g, COMPANY + ' — COMPANY OVERVIEW', 30, 52, 30, '#fff', 'bold');
+    txt(g, COMPANY + ' — ADS, LAST 7 DAYS', 30, 52, 30, '#fff', 'bold');
     txt(g, new Date().toLocaleTimeString('en-GB'), w - 30, 52, 26, '#c084fc', 'bold', 'right');
     const kw = (w - 90) / 4;
-    const tiles = [['Revenue today', money(T.revenue), '#4ade80'], ['Ad spend', money(T.spend), '#60a5fa'],
-      ['Profit', money(T.profit), '#facc15'], ['Blended ROAS', T.roas.toFixed(2) + 'x', '#f472b6']];
-    tiles.forEach(([l, v, c], i) => {
+    const tiles = [['Facebook purchases', cur(f.revenue), '#60a5fa', 'spent ' + cur(f.spend)], ['Facebook ROAS', f.roas.toFixed(2) + 'x', '#60a5fa', f.purchases + ' purchases'],
+      ['TikTok payments', cur(t.revenue, 'MAD'), '#f472b6', 'spent ' + cur(t.spend, 'MAD')], ['TikTok ROAS', t.roas.toFixed(2) + 'x', '#f472b6', t.purchases + ' payments']];
+    tiles.forEach(([l, v, c, sub], i) => {
       const x = 30 + i * (kw + 10);
-      g.fillStyle = 'rgba(255,255,255,0.06)'; rr(g, x, 78, kw, 110, 14); g.fill();
-      txt(g, l, x + 18, 112, 20, '#aab');
-      txt(g, v, x + 18, 166, 44, c, 'bold');
+      g.fillStyle = 'rgba(255,255,255,0.06)'; rr(g, x, 78, kw, 120, 14); g.fill();
+      txt(g, l, x + 18, 110, 20, '#aab');
+      txt(g, v, x + 18, 160, 40, c, 'bold');
+      txt(g, sub, x + 18, 186, 16, '#99a');
     });
-    g.fillStyle = 'rgba(255,255,255,0.04)'; rr(g, 30, 204, w * 0.6, h - 234, 14); g.fill();
-    txt(g, 'Revenue (live)', 48, 236, 18, '#aab');
-    if (state.revenueHistory.length > 2) line(g, state.revenueHistory, 50, 254, w * 0.6 - 40, h - 310, '#4ade80', 'rgba(74,222,128,0.35)');
+    g.fillStyle = 'rgba(255,255,255,0.04)'; rr(g, 30, 214, w * 0.6, h - 244, 14); g.fill();
+    txt(g, 'Facebook purchase value per day (USD)', 48, 246, 18, '#aab');
+    line(g, f.history, 50, 266, w * 0.6 - 40, h - 330, '#60a5fa', 'rgba(96,165,250,0.35)');
+    REAL.days.forEach((d, i) => txt(g, d.slice(8) + '/12', 50 + (i / (REAL.days.length - 1)) * (w * 0.6 - 40), h - 46, 14, '#778', 'normal', 'center'));
     const fx = 50 + w * 0.6;
-    txt(g, 'Team activity', fx, 236, 18, '#aab');
+    txt(g, 'Team activity', fx, 246, 18, '#aab');
     state.feed.slice(0, 7).forEach((e, i) => {
-      const y = 262 + i * 44;
+      const y = 272 + i * 44;
       g.fillStyle = AGENTS[e.agent].color; g.beginPath(); g.arc(fx + 8, y + 2, 7, 0, 7); g.fill();
       txt(g, AGENTS[e.agent].short, fx + 24, y + 8, 16, '#fff', 'bold');
-      txt(g, e.text.slice(0, 46), fx + 24, y + 28, 14, '#bbc');
+      g.font = '14px "Segoe UI", Arial';
+      txt(g, fit(g, e.text, w - fx - 50), fx + 24, y + 28, 14, '#bbc');
     });
   },
 };

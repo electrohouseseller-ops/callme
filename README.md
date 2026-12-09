@@ -13,7 +13,7 @@ A real-time 3D penthouse office (Three.js, runs in any modern browser) where you
 Features: sunset / day / night lighting, soft shadows through the windows, bloom, reflections,
 a procedural city skyline, live monitor screens, speech bubbles, activity feed, walk mode (WASD).
 
-> Numbers are **demo data** generated in `js/sim.js`. Hook them to real Meta / TikTok / site APIs there.
+> Ad numbers are a **real 7-day snapshot** from the connected Meta (USD) and TikTok (MAD) ad accounts, stored in `js/realdata.js`. Site/server numbers are still demo data.
 
 ## Run
 

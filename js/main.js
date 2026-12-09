@@ -8,7 +8,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { buildWorld, H, ROOM } from './world.js';
 import { Person } from './people.js';
-import { AGENTS, COMPANY, state, tickData, makeEvent, managerReview, totals, pushFeed } from './sim.js';
+import { AGENTS, COMPANY, state, tickData, makeEvent, managerReview, pushFeed, cur } from './sim.js';
 
 const params = new URLSearchParams(location.search);
 const isMobile = matchMedia('(pointer: coarse)').matches;
@@ -310,15 +310,15 @@ document.querySelectorAll('[data-time]').forEach((b) => b.addEventListener('clic
 document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => setQuality(b.dataset.q)));
 $('#brand').textContent = COMPANY;
 
-const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
 function stat(k, v, c = '') { return `<div class="kv"><span>${k}</span><b class="${c}">${v}</b></div>`; }
 function refreshPanel() {
   const id = selected;
   const p = $('#panel');
-  const T = totals();
+  const f = state.fb, tk = state.tt;
   if (id === 'overview' || id === 'city') {
-    p.innerHTML = `<h3>Company today</h3><p class="role">All agents, live</p>` +
-      stat('Revenue', fmt(T.revenue), 'g') + stat('Ad spend', fmt(T.spend)) + stat('Profit', fmt(T.profit), 'g') + stat('Blended ROAS', T.roas.toFixed(2) + 'x', 'g') +
+    p.innerHTML = `<h3>Ads, last 7 days</h3><p class="role">Real data · ${state.period}</p>` +
+      stat('Facebook spent', cur(f.spend)) + stat('Facebook purchases', cur(f.revenue), 'g') + stat('Facebook ROAS', f.roas.toFixed(2) + 'x', 'g') +
+      stat('TikTok spent', cur(tk.spend, 'MAD')) + stat('TikTok payments', cur(tk.revenue, 'MAD'), 'g') + stat('TikTok ROAS', tk.roas.toFixed(2) + 'x', 'g') +
       stat('Sites online', `${state.tech.sites.length}/${state.tech.sites.length}`, 'g') + stat('Manager', mgrAI.mode);
     return;
   }
@@ -326,14 +326,16 @@ function refreshPanel() {
   let body = '';
   if (id === 'fb' || id === 'tt') {
     const s = state[id];
-    body = stat('Spend', fmt(s.spend)) + stat('Revenue', fmt(s.revenue), 'g') + stat('ROAS', s.roas.toFixed(2) + 'x', s.roas > 2.4 ? 'g' : 'r') + stat('CPA', '$' + s.cpa.toFixed(2)) + stat('Active campaigns', s.campaigns.filter((c) => c.on).length);
+    body = stat('Spent (7 days)', cur(s.spend, s.currency)) + stat(id === 'fb' ? 'Purchase value' : 'Payments value', cur(s.revenue, s.currency), 'g') + stat('ROAS', s.roas.toFixed(2) + 'x', s.roas >= 2 ? 'g' : 'r') +
+      stat(id === 'fb' ? 'Purchases' : 'Payments', s.purchases) + stat('Cost per ' + (id === 'fb' ? 'purchase' : 'payment'), (s.currency === 'USD' ? '$' + s.cpa.toFixed(2) : s.cpa.toFixed(2) + ' ' + s.currency)) + stat('Accounts', s.accounts.length) +
+      `<p class="role" style="margin:10px 0 0">Real data · ${state.period}</p>`;
   } else if (id === 'tech') {
     const t = state.tech;
     body = stat('Sites online', `${t.sites.length}/${t.sites.length}`, 'g') + stat('Avg response', Math.round(t.sites.reduce((a, s) => a + s.ms, 0) / t.sites.length) + ' ms') + stat('CPU', t.cpu.toFixed(0) + '%') + stat('RAM', t.ram.toFixed(0) + '%');
   } else if (id === 'mgr') {
     body = stat('Status', mgrAI.mode) + stat('Approvals pending', state.mgr.approvals, 'y') + stat('Reviews today', state.mgr.reviewed);
   } else {
-    body = stat('Revenue', fmt(T.revenue), 'g') + stat('Profit', fmt(T.profit), 'g') + stat('Blended ROAS', T.roas.toFixed(2) + 'x', 'g') + stat('Approvals waiting', state.mgr.approvals, 'y');
+    body = stat('Facebook ROAS (7d)', f.roas.toFixed(2) + 'x', 'g') + stat('TikTok ROAS (7d)', tk.roas.toFixed(2) + 'x', 'g') + stat('FB purchase value', cur(f.revenue), 'g') + stat('TikTok payments', cur(tk.revenue, 'MAD'), 'g') + stat('Approvals waiting', state.mgr.approvals, 'y');
   }
   const task = id === 'fb' || id === 'tt' ? state[id].task : id === 'tech' ? state.tech.task : id === 'mgr' ? state.mgr.task : 'Watching the company grow';
   p.innerHTML = `<h3><span class="dot" style="background:${a.color}"></span>${a.name}</h3><p class="role">${a.role}</p><p class="task">▶ ${task}</p>${body}`;
@@ -403,7 +405,7 @@ addEventListener('resize', () => {
 
 applyTime(timeName);
 setQuality(quality);
-pushFeed('mgr', 'Morning stand-up done — all agents on track');
+pushFeed('mgr', `Weekly review: Facebook ${state.fb.roas.toFixed(2)}x, TikTok ${state.tt.roas.toFixed(2)}x ROAS`);
 refreshFeed();
 select(params.get('view') || 'overview', !!params.get('view'));
 if (!params.get('view')) flyTo('overview');
@@ -474,4 +476,4 @@ requestAnimationFrame(frame);
 $('#loading').classList.add('gone');
 
 // debug hook (handy for testing from the console)
-window.__hq = { planPatrol, mgrAI, flyTo, applyTime, state };
+window.__hq = { planPatrol, mgrAI, flyTo, applyTime, state, screens: W.screens };
