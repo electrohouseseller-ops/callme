@@ -16,7 +16,15 @@ let quality = params.get('q') || (isMobile ? 'low' : 'high');
 const SPEED = Math.min(20, Math.max(0.1, +params.get('speed') || 1)); // ?speed=3 fast-forwards the office
 
 // ------------------------------------------------------------------ renderer
-const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
+} catch (e) {
+  document.querySelector('#loading p').textContent =
+    '3D graphics (WebGL) are turned off or unavailable on this device. Turn on hardware acceleration in your browser settings, or open this page on a computer or recent phone.';
+  document.querySelector('#loading .spin').style.display = 'none';
+  throw e;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'high' ? 2 : 1));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
