@@ -30,3 +30,17 @@ Then open http://localhost:8000. URL options: `?time=night`, `?view=ceo`, `?q=lo
 - `js/sim.js` – agent data, events, monitor screens (rename the company in `COMPANY`)
 - `js/main.js` – rendering, cameras, manager AI, UI
 - `vendor/` – three.js r170 (MIT)
+
+---
+
+# CallMe website (`website/`)
+
+Marketing site for CallMe, the order confirmation center for COD sellers. It is one static file, `website/index.html`, in Arabic/Darija (the default), French and English. Visitors switch language in the top bar, and their choice is remembered.
+
+Before going live, edit the `CONFIG` block at the top of the script:
+
+- `price`: the one-time price in MAD. It is a placeholder (3 900).
+- `whatsapp`: the number that demo requests go to. It is a placeholder.
+- `founderSeats` / `founderTaken`: how many founding-seller spots to show.
+
+To host it on Hostinger, upload `website/index.html` to `public_html`. When the promo video is ready, follow the comment in the hero to replace the app mock-up with it.

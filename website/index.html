@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallMe</title>
+<meta name="claude:search" content="Landing page for CallMe, an order confirmation center for cash-on-delivery sellers. It shows an order queue mock-up, how orders are confirmed, shipped and tracked, team roles, one-time pricing with a monthly-fee comparison calculator, FAQ and a demo request form. Deep green and white SaaS website in Arabic, French and English.">
+<meta name="description" content="CallMe: confirm, ship and track every COD order from one screen. Pay once, no monthly fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a confident product launch for busy Moroccan COD sellers, plain words, no hype
+   IDEA   the confirmation desk itself: order slips, status buttons, shipping labels in order
+   PICTURE a large, working order-queue screen under the headline; each feature gets its own mini screen
+   COLOUR deep green ground, white, signal green for Confirmed, coral for trouble, amber for call back
+   TYPE   Space Grotesk + Inter for Latin, IBM Plex Sans Arabic for Arabic
+   LAYOUT headline across the top of a green band, the app screen full width beneath it; on a phone: title, screen, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#4a5550,#a7b8ae);--deep:#0a3d2b;--deep2:#0f5038;--green:#00a862;--mist:light-dark(#eafaf2,#0d2219);--card:light-dark(#ffffff,#0f1f18);--line:light-dark(#d9e6df,#21382d);--coral:#ff6f59;--amber:#e8a317;--slate:#7a8a83;--lat:"Space Grotesk","IBM Plex Sans Arabic",system-ui,sans-serif;--txt:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--txt);overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",var(--txt);line-height:1.75}
+h1,h2,h3{font-family:var(--lat);line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:"IBM Plex Sans Arabic",var(--lat);letter-spacing:0;line-height:1.3}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px var(--txt);text-decoration:none;border:0;cursor:pointer}
+[dir=rtl] .btn{font-family:"IBM Plex Sans Arabic",var(--txt)}
+.btn.go{background:var(--green);color:#fff}
+.btn.go:hover{background:#00955a}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #7ee2b1;outline-offset:2px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff;padding-inline:max(5vw,16px)}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--lat);text-decoration:none;color:#fff;letter-spacing:-.01em}
+.links{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 10px;border-radius:8px;color:#d4eee0;font-size:15px}
+.links a:hover{background:var(--deep2);color:#fff}
+.langs{display:flex;background:#06291d;border-radius:10px;padding:3px}
+.langs button{min-width:44px;min-height:38px;border:0;border-radius:8px;background:transparent;color:#bfe3cf;font:600 14px var(--txt);cursor:pointer}
+.langs button[aria-pressed=true]{background:#fff;color:var(--deep)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+/* hero */
+.hero{background:var(--deep);color:#fff;padding-bottom:0;overflow:hidden}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:16ch}
+.hero .lead{color:#c9e8d7;font-size:clamp(17px,1.6vw,20px)}
+.htop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.acts .ghost{color:#fff}
+.ticks{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;color:#c9e8d7;font-size:15px}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-inline-end:8px;vertical-align:middle}
+.stage{margin-top:44px;position:relative}
+.stage::after{content:"";position:absolute;inset:auto calc(-1 * max(5vw,16px)) 0;height:90px;background:var(--bg)}
+/* app window */
+.win{position:relative;z-index:1;background:var(--card);color:var(--ink);border-radius:16px 16px 14px 14px;box-shadow:0 1px 0 #ffffff22 inset,0 30px 60px -30px #00000099;overflow:hidden;border:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:var(--mist);border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#c8d6ce}
+.bar b{margin-inline-start:10px;font:600 13px var(--txt);color:var(--mute)}
+.body{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{padding:16px 12px;border-inline-end:1px solid var(--line);display:grid;align-content:start;gap:4px;font-size:14px}
+.side>span{padding:8px 10px;border-radius:8px;display:flex;justify-content:space-between;color:var(--mute)}
+.side>span.on{background:var(--mist);color:var(--ink);font-weight:600}
+.side em{font-style:normal;font-variant-numeric:tabular-nums}
+.main{padding:16px 18px 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.kpi strong{font:700 24px var(--lat);font-variant-numeric:tabular-nums}
+.ord{display:grid;grid-template-columns:6px minmax(0,1fr) auto;gap:0 14px;padding:12px 14px 12px 0;border:1px solid var(--line);border-radius:12px;margin-top:10px;align-items:center;background:var(--card)}
+[dir=rtl] .ord{padding:12px 0 12px 14px}
+.ord>.pc{align-self:stretch;border-radius:0 6px 6px 0}
+[dir=rtl] .ord>.pc{border-radius:6px 0 0 6px}
+.who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.who b{font-size:15px}
+.who small{color:var(--mute);font-size:13px}
+.tag{font:600 12px var(--txt);padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}
+.tt{background:#111}.fb{background:#1877f2}.ig{background:#c13584}
+.note{display:inline-block;margin-top:6px;font-size:13px;padding:3px 9px;border-radius:6px;background:var(--mist);border:1px dashed var(--line);white-space:nowrap}
+.prod{font-size:14px;margin-inline-end:8px}
+.sts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.st{font:600 13px var(--txt);padding:7px 11px;border-radius:8px;border:1px solid var(--line);color:var(--mute);white-space:nowrap;background:var(--card)}
+.st.ok{background:var(--green);border-color:var(--green);color:#fff}
+.st.na{background:#e9eeec;color:#3b4742;border-color:#e9eeec}
+.st.cb{background:#fff4dc;color:#8a5d00;border-color:#f3dca5}
+.st.cx{background:#ffe9e5;color:#a23422;border-color:#ffd0c7}
+.st.wa{color:#0c7a4a;border-color:#9fdcbf}
+.ship{display:none;font:600 13px var(--txt);color:var(--green)}
+.flip .ship{display:block}
+.sample{font-size:13px;color:var(--mute);margin-top:10px}
+.hero .sample{position:relative;z-index:1;text-align:end;padding-bottom:20px}
+.flip .st.go{background:var(--green);border-color:var(--green);color:#fff}
+@media (prefers-reduced-motion:no-preference){.flip .st.go{animation:pop .5s ease}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}}
+/* problems */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:36px}
+.pb{background:var(--bg);padding:26px 24px}
+.pb h3{margin-bottom:8px;display:flex;gap:10px;align-items:center}
+.pb h3::before{content:"";flex:none;width:12px;height:12px;border-radius:3px;background:var(--coral)}
+.pb p{color:var(--mute)}
+/* steps */
+.how{background:var(--mist)}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps li{position:relative;padding-top:60px}
+.steps li::before{content:"";position:absolute;top:21px;inset-inline:0;height:2px;background:var(--green);opacity:.35}
+.steps li:last-child::before{inset-inline-end:50%}
+.dot{position:absolute;top:0;inset-inline-start:0;width:44px;height:44px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;z-index:1}
+.dot svg{width:22px;height:22px}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--mute)}
+/* features */
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
+.feat:first-of-type{border-top:0}
+.feat:nth-of-type(even) .pic{order:-1}
+.feat ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:12px}
+.feat li{padding-inline-start:30px;position:relative}
+.feat li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:16px;height:9px;border-inline-start:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+[dir=rtl] .feat li::before{transform:rotate(45deg) scaleX(-1)}
+.pic{background:var(--mist);border-radius:20px;padding:clamp(18px,3vw,32px);border:1px solid var(--line)}
+.pic .ord{margin-top:8px}
+.fake{opacity:.55;border-style:dashed}
+.bub{background:#dcf8c6;color:#122;padding:12px 14px;border-radius:12px 12px 12px 2px;max-width:34ch;font-size:15px;box-shadow:0 1px 0 #0001}
+[dir=rtl] .bub{border-radius:12px 12px 2px 12px}
+.wa-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:600}
+.wa-h i{width:34px;height:34px;border-radius:50%;background:#25d366;display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px}
+.fu{margin-top:18px;display:grid;gap:8px}
+.fu div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px}
+.labels{display:grid;gap:10px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;background:#fff;color:#111;border-radius:8px;padding:12px 14px;border:1px solid #d7ddd9;box-shadow:0 2px 0 #0000000d}
+.lab b{font-size:15px}.lab small{color:#555;font-size:13px}
+.lab .bc{grid-row:span 2;width:84px;height:38px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px)}
+.lab .pc{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:6px}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 13px var(--txt);padding:6px 11px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.meter{margin-top:14px;display:grid;gap:10px}
+.meter div{font-size:14px}
+.meter span{display:block;height:10px;border-radius:99px;background:var(--line);margin-top:5px;overflow:hidden}
+.meter span i{display:block;height:100%;background:var(--green);border-radius:99px}
+.pl{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.pl div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-variant-numeric:tabular-nums}
+.pl div:last-child{border-top:1px solid var(--line);margin-top:4px;padding-top:8px;font-weight:700;font-size:16px;color:var(--green)}
+.pl em{font-style:normal;white-space:nowrap}
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.role{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.role p{color:var(--mute)}
+.perm{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+.perm span{font:500 13px var(--txt);padding:5px 10px;border-radius:99px;background:var(--mist);color:var(--ink);white-space:nowrap}
+.perm span.off{background:transparent;color:var(--mute);text-decoration:line-through;box-shadow:inset 0 0 0 1px var(--line)}
+.av{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.av svg{width:26px;height:26px}
+/* pricing */
+.price{background:var(--deep);color:#fff}
+.price .lead{color:#c9e8d7}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:36px;align-items:stretch}
+.pcard{background:#fff;color:#0b0b10;border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+.amt{font:700 clamp(44px,6vw,64px)/1 var(--lat);letter-spacing:-.03em;white-space:nowrap}
+.amt small{font-size:22px;letter-spacing:0;margin-inline-start:6px}
+.pcard ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.pcard li{padding-inline-start:26px;position:relative}
+.pcard li::before{content:"";position:absolute;inset-inline-start:2px;top:.5em;width:12px;height:7px;border-inline-start:2.5px solid var(--green);border-bottom:2.5px solid var(--green);transform:rotate(-45deg)}
+[dir=rtl] .pcard li::before{transform:rotate(45deg) scaleX(-1)}
+.pcard .muted{color:#4a5550;font-size:15px}
+.pcard .btn{margin-top:auto}
+.calc{background:var(--deep2);border-radius:20px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:16px}
+.calc label{font-weight:600;display:block;margin-bottom:6px}
+.fee{display:flex;align-items:center;gap:8px}
+.fee input{width:9em;font:600 18px var(--txt);padding:10px 12px;border-radius:10px;border:1.5px solid #3c7a60;background:#06291d;color:#fff}
+.months{display:flex;flex-wrap:wrap;gap:6px}
+.months button{min-height:44px;min-width:64px;padding:0 12px;border-radius:10px;border:1.5px solid #3c7a60;background:transparent;color:#d4eee0;font:600 15px var(--txt);cursor:pointer}
+.months button[aria-pressed=true]{background:#fff;color:var(--deep);border-color:#fff}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.row .tr{height:26px;background:#06291d;border-radius:6px;overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:6px;transition:width .4s}
+.row output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{font:700 clamp(22px,2.6vw,28px)/1.25 var(--lat);color:#9ff0c6}
+[dir=rtl] .verdict{font-family:"IBM Plex Sans Arabic",var(--lat)}
+.extras{margin-top:24px;color:#c9e8d7;font-size:15px}
+/* founders */
+.found{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.seats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.seat{aspect-ratio:3/4;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font:700 22px var(--lat)}
+.seat svg{width:38%;opacity:.5}
+/* faq */
+.faq{background:var(--mist)}
+.qs{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 24px/1 var(--lat);color:var(--green)}
+details[open] summary::after{content:"−"}
+details p{padding-bottom:18px;color:var(--mute)}
+/* demo */
+.demo{background:var(--deep);color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.demo .lead{color:#c9e8d7}
+form{background:#fff;color:#0b0b10;border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+form label{font-weight:600;font-size:15px;display:grid;gap:6px}
+form input,form select{font:16px var(--txt);padding:12px 14px;border-radius:10px;border:1.5px solid #c5d3cb;background:#fff;color:#0b0b10;width:100%;min-height:48px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.err{color:#b3261e;font-weight:600;min-height:1.2em;font-size:15px}
+.ready{display:none;background:#eafaf2;border-radius:12px;padding:14px;gap:10px}
+.ready.show{display:grid}
+.ready .btn{background:#25d366;color:#08311d}
+.contact{margin-top:28px;display:grid;gap:6px;color:#c9e8d7}
+.contact b{color:#fff;font-size:20px;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+footer{background:#06291d;color:#bfe3cf;padding:28px max(5vw,16px);font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:980px){.htop,.pgrid,.found,.dgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 20px}.steps li::before{display:none}.roles{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.qs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.links{order:3;width:100%;margin:0 0 8px;flex-wrap:nowrap;overflow-x:auto}.links a{flex:none}.langs{margin-inline-start:auto}.body{grid-template-columns:minmax(0,1fr)}.side{display:none}.feat{grid-template-columns:minmax(0,1fr)}.feat:nth-of-type(even) .pic{order:0}}
+@media(max-width:600px){nav .btn{display:none}.kpis,.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.ord{grid-template-columns:6px minmax(0,1fr)}.sts{grid-column:2;justify-content:flex-start;margin-top:10px}.grid3,.steps{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .tr{grid-column:1/-1;order:3}.seats{gap:6px}.stage{margin-top:32px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="logo" href="#top" aria-label="CallMe">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#00a862"/><path d="M11.5 9.5c1-.6 2-.3 2.6.7l1.4 2.6c.5.9.3 1.9-.5 2.5l-1 .8c.9 2 2.4 3.6 4.4 4.6l.9-1c.6-.8 1.7-1 2.5-.5l2.6 1.4c1 .6 1.3 1.7.7 2.6l-.9 1.4c-.8 1.2-2.3 1.8-3.7 1.3-5-1.7-8.8-5.6-10.5-10.6-.5-1.4.1-2.9 1.3-3.7z" fill="#fff"/><path d="M19 9.8l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      CallMe
+    </a>
+    <div class="links">
+      <a href="#how" data-t="nHow"></a>
+      <a href="#features" data-t="nFeat"></a>
+      <a href="#team" data-t="nTeam"></a>
+      <a href="#pricing" data-t="nPrice"></a>
+      <a href="#faq" data-t="nFaq"></a>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="ar" lang="ar">عربي</button>
+      <button data-l="fr" lang="fr">FR</button>
+      <button data-l="en" lang="en">EN</button>
+    </div>
+    <a class="btn go" href="#demo" data-t="cta"></a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="in">
+    <div class="htop">
+      <div>
+        <h1 data-t="hTitle"></h1>
+        <p class="lead" data-t="hSub"></p>
+      </div>
+      <div>
+        <div class="acts">
+          <a class="btn go" href="#demo" data-t="cta"></a>
+          <a class="btn ghost" href="#pricing" data-t="hPrice"></a>
+        </div>
+        <ul class="ticks"><li data-t="tick1"></li><li data-t="tick2"></li><li data-t="tick3"></li></ul>
+      </div>
+    </div>
+    <!-- Promo video: when it is ready, replace the .win block below with
+         <video src="callme-promo.mp4" poster="poster.jpg" controls playsinline style="width:100%;border-radius:16px"></video> -->
+    <div class="stage">
+      <div class="win" role="img" data-ta="mockAlt">
+        <div class="bar"><i></i><i></i><i></i><b data-t="mQueue"></b></div>
+        <div class="body">
+          <div class="side" aria-hidden="true">
+            <span class="on"><span data-t="sQueue"></span><em>32</em></span>
+            <span><span data-t="sFollow"></span><em>9</em></span>
+            <span><span data-t="sFake"></span><em>7</em></span>
+            <span><span data-t="sLabels"></span><em>24</em></span>
+            <span><span data-t="sDash"></span></span>
+            <span><span data-t="sProfit"></span></span>
+          </div>
+          <div class="main" id="queue"></div>
+        </div>
+      </div>
+      <p class="sample" data-t="sample"></p>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="problem">
+  <div class="in">
+    <h2 data-t="pTitle"></h2>
+    <p class="lead" data-t="pLead"></p>
+    <div class="grid3" id="problems"></div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="in">
+    <h2 data-t="hwTitle"></h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="in">
+    <h2 data-t="fTitle"></h2>
+    <p class="lead" data-t="fLead"></p>
+    <div id="feats"></div>
+  </div>
+</section>
+
+<section class="band how" id="team">
+  <div class="in">
+    <h2 data-t="rTitle"></h2>
+    <p class="lead" data-t="rLead"></p>
+    <div class="roles" id="roles"></div>
+  </div>
+</section>
+
+<section class="band price" id="pricing">
+  <div class="in">
+    <h2 data-t="prTitle"></h2>
+    <p class="lead" data-t="prLead"></p>
+    <div class="pgrid">
+      <div class="pcard">
+        <h3 data-t="prName"></h3>
+        <div class="amt"><span id="amt"></span><small data-t="mad"></small></div>
+        <p class="muted" data-t="prOnce"></p>
+        <ul id="incl"></ul>
+        <a class="btn go" href="#demo" data-t="prBtn"></a>
+      </div>
+      <div class="calc">
+        <div>
+          <label for="fee" data-t="cFee"></label>
+          <div class="fee"><input id="fee" type="number" inputmode="numeric" min="0" step="50" value="400"><span data-t="mad"></span></div>
+        </div>
+        <div>
+          <label data-t="cOver"></label>
+          <div class="months" id="months"></div>
+        </div>
+        <div class="rows">
+          <div class="row"><span data-t="cElse"></span><span class="tr"><i id="bElse" style="background:#ff8f7d"></i></span><output id="vElse"></output></div>
+          <div class="row"><span>CallMe</span><span class="tr"><i id="bUs" style="background:#00a862"></i></span><output id="vUs"></output></div>
+        </div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <p style="font-size:13px;color:#9fc7b2" data-t="cNote"></p>
+      </div>
+    </div>
+    <p class="extras" data-t="prExtras"></p>
+  </div>
+</section>
+
+<section class="band" id="founders">
+  <div class="in found">
+    <div>
+      <h2 data-t="foTitle"></h2>
+      <p class="lead" data-t="foLead"></p>
+      <p style="margin-top:22px"><a class="btn go" href="#demo" data-t="foBtn"></a></p>
+    </div>
+    <div class="seats" id="seats" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="in">
+    <h2 data-t="qTitle"></h2>
+    <div class="qs" id="qs"></div>
+  </div>
+</section>
+
+<section class="band demo" id="demo">
+  <div class="in dgrid">
+    <div>
+      <h2 data-t="dTitle"></h2>
+      <p class="lead" data-t="dLead"></p>
+      <div class="contact"><span data-t="dDirect"></span><b id="waShow"></b></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="two">
+        <label><span data-t="fName"></span><input id="fName" autocomplete="name" required></label>
+        <label><span data-t="fPhone"></span><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" dir="ltr" required></label>
+      </div>
+      <label><span data-t="fStore"></span><input id="fStore" type="url" inputmode="url" placeholder="https://" dir="ltr"></label>
+      <label><span data-t="fVol"></span><select id="fVol"></select></label>
+      <p class="err" id="err" aria-live="polite"></p>
+      <button class="btn go" type="submit" data-t="fSend"></button>
+      <div class="ready" id="ready"><span data-t="fReady"></span><a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-t="fWa"></a></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <span><b style="color:#fff">CallMe</b> · <span data-t="foot"></span></span>
+    <nav aria-label="Footer">
+      <a href="#how" data-t="nHow"></a><a href="#pricing" data-t="nPrice"></a><a href="#faq" data-t="nFaq"></a><a href="#demo" data-t="cta"></a>
+    </nav>
+    <span>© <span id="yr"></span> CallMe</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Settings: change these before going live ===== */
+const CONFIG = {
+  price: 3900,              // one-time price in MAD (placeholder: set your real price)
+  whatsapp: "212600000000", // your WhatsApp number, international format, digits only (placeholder)
+  founderSeats: 5,          // founding-seller spots on offer
+  founderTaken: 0           // how many are already taken
+};
+
+const L = {ar:2, fr:1, en:0};
+// [English, Français, الدارجة]
+const T = {
+  nHow:["How it works","Comment ça marche","كيفاش خدام"],
+  nFeat:["Features","Fonctionnalités","المميزات"],
+  nTeam:["Your team","Votre équipe","الفريق ديالك"],
+  nPrice:["Pricing","Prix","الثمن"],
+  nFaq:["FAQ","FAQ","الأسئلة"],
+  cta:["Book a free demo","Réserver une démo gratuite","احجز ديمو فابور"],
+  hTitle:["Stop losing COD orders","Arrêtez de perdre vos commandes COD","ما تبقاش تضيّع طلبيات COD"],
+  hSub:["Confirm, ship and track every order from one screen. Pay once, no monthly fees.","Confirmez, expédiez et suivez chaque commande depuis un seul écran. Un seul paiement, sans abonnement.","أكّد، صيفط وتبّع كل طلبية من شاشة وحدة. خلّص مرة وحدة، بلا اشتراك شهري."],
+  hPrice:["See the price","Voir le prix","شوف الثمن"],
+  tick1:["Built for Moroccan COD sellers","Pensé pour les vendeurs COD au Maroc","مصاوب لبياعة COD فالمغرب"],
+  tick2:["YouCan Ship built in","YouCan Ship intégré","YouCan Ship مدمج"],
+  tick3:["Arabic, French and English","Arabe, français et anglais","بالعربية، الفرنسية والإنجليزية"],
+  mockAlt:["CallMe order queue with three orders, source tags, product colours, offer notes and status buttons","File de commandes CallMe avec trois commandes, sources, couleurs produit, notes d'offre et boutons de statut","شاشة الطلبيات ديال CallMe فيها ثلاث طلبيات مع المصدر، لون المنتوج، العرض وأزرار الستاتي"],
+  mQueue:["CallMe · Order queue","CallMe · File des commandes","CallMe · الطلبيات"],
+  sQueue:["Order queue","Commandes","الطلبيات"],
+  sFollow:["Follow-up","Relances","المتابعة"],
+  sFake:["Fake orders","Fausses commandes","طلبيات فايك"],
+  sLabels:["Labels","Étiquettes","الليبلات"],
+  sDash:["Dashboard","Tableau de bord","الداشبورد"],
+  sProfit:["Profit","Bénéfice","الربح"],
+  kNew:["New today","Nouvelles","جداد اليوم"],
+  kOk:["Confirmed","Confirmées","مأكدين"],
+  kRate:["Confirmation rate","Taux de confirmation","نسبة التأكيد"],
+  kShip:["Shipped","Expédiées","تصيفطو"],
+  ok:["Confirmed","Confirmée","مأكدة"],
+  na:["No answer","Pas de réponse","ما جاوبش"],
+  cx:["Cancelled","Annulée","ملغية"],
+  cb:["Call back later","Rappeler plus tard","عاود عيّط"],
+  shipped:["Sent to YouCan Ship","Envoyée à YouCan Ship","تصيفطات ل YouCan Ship"],
+  sample:["Sample orders for illustration","Commandes d'exemple pour illustration","طلبيات غير للمثال"],
+  pTitle:["Every unconfirmed order is money left on the table","Chaque commande non confirmée, c'est de l'argent perdu","كل طلبية ما تأكداتش، فلوس مشات"],
+  pLead:["If this sounds like your week, CallMe was built for you.","Si ça ressemble à votre semaine, CallMe est fait pour vous.","إلا هادشي كيوقع ليك كل سيمانة، CallMe تصاوب ليك."],
+  hwTitle:["From new order to delivered, in four steps","De la commande à la livraison, en quatre étapes","من الطلبية حتى التوصيل، فربع خطوات"],
+  fTitle:["Everything your confirmation desk needs","Tout ce qu'il faut à votre équipe de confirmation","كلشي اللي خاص الفريق ديال التأكيد"],
+  fLead:["Built with COD sellers, around how your team really works.","Construit avec des vendeurs COD, autour de la façon dont votre équipe travaille vraiment.","تصاوب مع بياعة COD، على حساب كيفاش الفريق ديالك خدام بصح."],
+  rTitle:["Built for your team","Fait pour votre équipe","مصاوب للفريق ديالك"],
+  rLead:["Each person sees only what their job needs. Your costs and profit stay with you.","Chacun ne voit que ce dont il a besoin. Vos coûts et votre bénéfice restent à vous.","كل واحد كيشوف غير داكشي اللي محتاج فالخدمة ديالو. المصاريف والربح كيبقاو عندك نتا."],
+  prTitle:["Pay once. No monthly fees.","Payez une fois. Aucun abonnement.","خلّص مرة وحدة. بلا اشتراك شهري."],
+  prLead:["Other confirmation platforms charge you every month. CallMe is yours for one payment.","Les autres plateformes vous facturent chaque mois. CallMe est à vous pour un seul paiement.","المنصات الأخرى كتخلّصك كل شهر. CallMe ديالك بخلصة وحدة."],
+  prName:["CallMe, your own copy","CallMe, votre propre copie","CallMe، نسخة ديالك بوحدك"],
+  mad:["MAD","DH","درهم"],
+  prOnce:["One-time payment. No subscription, ever.","Paiement unique. Jamais d'abonnement.","خلصة وحدة. بلا اشتراك، نهائيا."],
+  prBtn:["Get your copy","Obtenir votre copie","خود النسخة ديالك"],
+  prExtras:["Optional extras: paid setup and connection to your store, a yearly support and maintenance plan, custom features, and extra delivery company integrations.","En option : installation et connexion à votre boutique, contrat annuel de support et maintenance, fonctionnalités sur mesure et intégrations de nouvelles sociétés de livraison.","زيادات اختيارية: التركيب وربط المتجر ديالك، باقة سنوية ديال الدعم والصيانة، ميزات على حسابك، وربط مع شركات توصيل أخرى."],
+  cFee:["What you pay elsewhere each month","Ce que vous payez ailleurs chaque mois","شحال كتخلص فبلاصة أخرى كل شهر"],
+  cOver:["Over","Sur","فمدة"],
+  cElse:["Monthly plan","Abonnement","اشتراك شهري"],
+  cNote:["Type your current monthly fee to compare.","Tapez votre abonnement actuel pour comparer.","كتب شحال كتخلص دابا باش تقارن."],
+  foTitle:["We're looking for our first 5 sellers","Nous cherchons nos 5 premiers vendeurs","كنقلبو على أول 5 ديال البياعة"],
+  foLead:["The first sellers get CallMe at a discount, in exchange for a short video testimonial and honest feedback. Their stories will appear right here.","Les premiers vendeurs obtiennent CallMe à prix réduit, en échange d'un court témoignage vidéo et d'un avis honnête. Leurs histoires apparaîtront ici.","أول البياعة غادي ياخدو CallMe بتخفيض، مقابل فيديو قصير فيه التجربة ديالهم ورأي صريح. القصص ديالهم غادي تبان هنا."],
+  foBtn:["Apply as a founding seller","Devenir vendeur fondateur","سجّل من أول البياعة"],
+  qTitle:["Questions sellers ask us","Les questions des vendeurs","الأسئلة اللي كيسولونا"],
+  dTitle:["See CallMe on a live demo","Voyez CallMe en démo live","شوف CallMe فديمو مباشر"],
+  dLead:["Tell us about your store. We'll message you on WhatsApp and show you how CallMe handles your orders, for free.","Parlez-nous de votre boutique. On vous écrit sur WhatsApp et on vous montre comment CallMe gère vos commandes, gratuitement.","عطينا شوية معلومات على المتجر ديالك. غادي نتواصلو معاك فواتساب ونوريوك كيفاش CallMe كيتعامل مع الطلبيات ديالك، فابور."],
+  dDirect:["Or write to us directly on WhatsApp","Ou écrivez-nous directement sur WhatsApp","ولا كتب لينا نيشان فواتساب"],
+  fName:["Your name","Votre nom","السمية ديالك"],
+  fPhone:["WhatsApp number","Numéro WhatsApp","رقم الواتساب"],
+  fStore:["Store link (optional)","Lien de la boutique (facultatif)","لينك المتجر (اختياري)"],
+  fVol:["Orders per day","Commandes par jour","شحال من طلبية فالنهار"],
+  fSend:["Prepare my request","Préparer ma demande","وجّد الطلب ديالي"],
+  fReady:["Your request is ready. Tap to send it on WhatsApp.","Votre demande est prête. Touchez pour l'envoyer sur WhatsApp.","الطلب ديالك واجد. كليكي باش تصيفطو فواتساب."],
+  fWa:["Send on WhatsApp","Envoyer sur WhatsApp","صيفط فواتساب"],
+  fErr:["Please add your name and WhatsApp number.","Ajoutez votre nom et votre numéro WhatsApp.","عافاك زيد السمية ورقم الواتساب."],
+  waMsg:["Hello CallMe, I'd like a free demo.","Bonjour CallMe, je voudrais une démo gratuite.","السلام CallMe، بغيت ديمو فابور."],
+  foot:["Order confirmation for COD sellers","Confirmation de commandes pour vendeurs COD","تأكيد الطلبيات لبياعة COD"],
+  months:["months","mois","شهر"],
+  seat:["Your store","Votre boutique","المتجر ديالك"]
+};
+
+// Sample orders: [id, name, city, source, product, colour, offer[en,fr,ar], status]
+const ORDERS = [
+  ["#1048","Salma B.","Casablanca","tt","Sérum argan","#ff8a1f",["2 + 1 free – 249 MAD","2 + 1 offert – 249 DH","2 + 1 فابور – 249 درهم"],"ok"],
+  ["#1047","Youssef A.","Marrakech","fb","Brosse vapeur","#16a6b6",["1 piece – 199 MAD","1 pièce – 199 DH","حبة وحدة – 199 درهم"],"na"],
+  ["#1046","Imane K.","Tanger","ig","Montre enfant","#7b5cff",["2 pieces – 349 MAD","2 pièces – 349 DH","جوج حبات – 349 درهم"],"cb"]
+];
+const SRC = {tt:"TikTok",fb:"Facebook",ig:"Instagram"};
+
+const PROBLEMS = [
+  [["Nobody calls fast enough","The longer a customer waits for your call, the more likely they are to cancel or refuse the parcel."],["Personne n'appelle assez vite","Plus le client attend votre appel, plus il risque d'annuler ou de refuser le colis."],["حتى واحد ما كيعيّط فالوقت","كلما طوّل الكليان كيتسنى العيطة، كلما كبر الاحتمال يلغي ولا يرفض الكولي."]],
+  [["Sheets and chats everywhere","Orders scattered across Google Sheets and WhatsApp. Nobody knows who handled what."],["Des Sheets et des chats partout","Commandes éparpillées entre Google Sheets et WhatsApp. Personne ne sait qui a traité quoi."],["Sheets وواتساب فكل بلاصة","الطلبيات مفرقة بين Google Sheets وواتساب، وحتى واحد ما عارف شكون دار شنو."]],
+  [["No clear status","Confirmed, cancelled, delivered or returned? You can't tell at a glance."],["Aucun statut clair","Confirmée, annulée, livrée ou retournée ? Impossible de le voir d'un coup d'œil."],["الستاتي ما واضحش","تأكدات، تلغات، توصلات ولا رجعات؟ ما كتعرفش بنظرة وحدة."]],
+  [["Fake orders waste hours","Spam and fake orders eat your agents' time."],["Les fausses commandes coûtent des heures","Le spam et les fausses commandes font perdre du temps à vos agents."],["الطلبيات الفايك كتضيّع الوقت","السبام والطلبيات الفايك كياكلو الوقت ديال الفريق ديال التأكيد."]],
+  [["Profit you don't really have","Returns and ad spend quietly eat the margin you think you're making."],["Un bénéfice qui n'existe pas","Les retours et la pub mangent en silence la marge que vous croyez gagner."],["ربح ما كاينش","الروتور ومصاريف الإشهار كياكلو بلا ما تحس الربح اللي كتحسب راسك ربحتي."]],
+  [["Fees every single month","Other confirmation platforms charge you again and again, month after month."],["Des frais chaque mois","Les autres plateformes de confirmation vous facturent encore et encore, chaque mois."],["خلاص كل شهر","المنصات الأخرى ديال التأكيد كتخلّصك كل شهر، بلا نهاية."]]
+];
+
+const I = {
+  in:'<path d="M4 13h4l2 3h4l2-3h4M5 5h14l1 8v6H4v-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  tap:'<path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  ship:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  track:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  crown:'<path d="M4 18h16M5 15l-1-8 5 4 3-6 3 6 5-4-1 8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  phone:'<path d="M7 3h4l1 5-2.5 1.5a11 11 0 005 5L16 12l5 1v4a2 2 0 01-2 2A16 16 0 015 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  box:'<path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+  store:'<path d="M4 9l2-5h12l2 5M4 9v11h16V9M4 9h16M9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>'
+};
+const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+const STEPS = [
+  ["in",["Orders arrive","Every order from your store lands in CallMe automatically, tagged TikTok, Facebook or Instagram."],["Les commandes arrivent","Chaque commande de votre boutique arrive automatiquement dans CallMe, avec sa source : TikTok, Facebook ou Instagram."],["الطلبيات كتوصل","كل طلبية من المتجر ديالك كتدخل ل CallMe بوحدها، ومكتوب عليها واش جات من TikTok، Facebook ولا Instagram."]],
+  ["tap",["Confirm in one tap","Your agent calls, then taps Confirmed, No answer, Cancelled or Call back later."],["Confirmez en un clic","Votre agent appelle, puis touche Confirmée, Pas de réponse, Annulée ou Rappeler plus tard."],["أكّد بكليك وحدة","الموظف كيعيّط، ومن بعد كيكليكي: مأكدة، ما جاوبش، ملغية ولا عاود عيّط."]],
+  ["ship",["Ship instantly","About a minute after confirmation, the order goes to YouCan Ship. Or send it by hand if you prefer."],["Expédiez tout de suite","Environ une minute après la confirmation, la commande part chez YouCan Ship. Ou envoyez-la à la main si vous préférez."],["صيفط دغيا","تقريبا دقيقة من بعد التأكيد، الطلبية كتمشي ل YouCan Ship. ولا صيفطها بيدك إلا بغيتي."]],
+  ["track",["Track everything","Each status syncs to your Google Sheet until the parcel is delivered. Your dashboard shows the rates."],["Suivez tout","Chaque statut se synchronise avec votre Google Sheet jusqu'à la livraison. Votre tableau de bord affiche les taux."],["تبّع كلشي","كل ستاتي كيتسجل فGoogle Sheet ديالك حتى يتوصل الكولي. والداشبورد كيوريك النسب."]]
+];
+
+const FEATS = [
+  {pic:"orders",
+   t:["Every order, readable in a second","Chaque commande, lisible en une seconde","كل طلبية كتفهمها فثانية"],
+   li:[["A source tag next to the store name: TikTok, Facebook or Instagram","Une étiquette de source à côté de la boutique : TikTok, Facebook ou Instagram","علامة المصدر حدا سمية المتجر: TikTok، Facebook ولا Instagram"],
+       ["A colour bar per product, so agents spot the product instantly","Une barre de couleur par produit, pour le repérer tout de suite","لون لكل منتوج، باش الموظف يعرفو فالحين"],
+       ["A short, editable note with the offer only, like “2 + 1 free – 249 MAD”","Une note courte et modifiable avec l'offre seulement, par ex. « 2 + 1 offert – 249 DH »","ملاحظة قصيرة كتبدلها، فيها غير العرض، بحال «2 + 1 فابور – 249 درهم»"],
+       ["Orders without UTM tracking go to a separate fake-orders list","Les commandes sans suivi UTM vont dans une liste de fausses commandes","الطلبيات اللي ما فيهاش UTM كيمشيو لليستة ديال الطلبيات الفايك"]]},
+  {pic:"confirm",
+   t:["Your agents confirm faster","Vos agents confirment plus vite","الفريق ديالك كيأكد بالزربة"],
+   li:[["One-tap statuses: Confirmed, No answer, Cancelled, Call back later","Statuts en un clic : Confirmée, Pas de réponse, Annulée, Rappeler plus tard","ستاتي بكليك وحدة: مأكدة، ما جاوبش، ملغية، عاود عيّط"],
+       ["One-click WhatsApp message with the product name and the chosen offer","Message WhatsApp en un clic avec le nom du produit et l'offre choisie","ميساج فواتساب بكليك وحدة، فيه سمية المنتوج والعرض اللي ختار الكليان"],
+       ["A follow-up list of orders the delivery company couldn't complete: no answer, refused, damaged","Une liste de relance des commandes non livrées : pas de réponse, refusée, endommagée","ليستة ديال المتابعة للطلبيات اللي ما توصلاتش: ما جاوبش، رفض، تخسرات"]]},
+  {pic:"labels",
+   t:["From confirmed to packed, in the right order","De confirmée à emballée, dans le bon ordre","من التأكيد حتى التغليف، بالترتيب"],
+   li:[["Confirmed orders go to YouCan Ship automatically after about a minute, or manually","Les commandes confirmées partent chez YouCan Ship automatiquement après environ une minute, ou à la main","الطلبيات المأكدة كتمشي ل YouCan Ship بوحدها من بعد دقيقة تقريبا، ولا بيدك"],
+       ["Shipping labels in one PDF, sorted by product then by price, so your packer sticks them in order","Étiquettes en un seul PDF, triées par produit puis par prix, pour les coller dans l'ordre","الليبلات فPDF واحد، مرتبين بالمنتوج ومن بعد بالثمن، باش اللي كيغلّف يلصقهم بالترتيب"],
+       ["Labels can also land in a Google Drive folder automatically","Les étiquettes peuvent aussi aller automatiquement dans un dossier Google Drive","الليبلات يقدرو حتى يتحطو بوحدهم فدوسي Google Drive"],
+       ["More Moroccan delivery companies are coming","D'autres sociétés de livraison marocaines arrivent","شركات توصيل مغربية أخرى جاية فالطريق"]]},
+  {pic:"profit",
+   t:["Know what you really earn","Sachez ce que vous gagnez vraiment","عرف شحال كتربح بصح"],
+   li:[["Every order status synced to a Google Sheet, from confirmation to final delivery","Chaque statut synchronisé avec un Google Sheet, de la confirmation à la livraison","كل ستاتي كيتسجل فGoogle Sheet، من التأكيد حتى التوصيل"],
+       ["A dashboard with confirmed, delivered, cancelled and returned orders, plus confirmation and delivery rates","Un tableau de bord : confirmées, livrées, annulées et retournées, avec les taux de confirmation et de livraison","داشبورد فيه المأكدين، الموصلين، الملغيين والراجعين، مع نسبة التأكيد ونسبة التوصيل"],
+       ["Profit updated every 12 hours from product cost, shipping fees, and Facebook and TikTok ad spend","Bénéfice mis à jour toutes les 12 heures avec le coût produit, la livraison et la pub Facebook et TikTok","الربح كيتحسب كل 12 ساعة بثمن المنتوج، مصاريف التوصيل والإشهار ديال Facebook وTikTok"]]}
+];
+
+const PERMS = [["Orders","Commandes","الطلبيات"],["Follow-up","Relances","المتابعة"],["Labels","Étiquettes","الليبلات"],["Products","Produits","المنتوجات"],["Costs","Coûts","المصاريف"],["Profit","Bénéfice","الربح"],["Settings","Réglages","الإعدادات"]];
+const ROLES = [
+  ["crown","#0a3d2b",[0,1,2,3,4,5,6],["Owner / Admin","Sees everything, including settings, products, costs and profit."],["Propriétaire / Admin","Voit tout : réglages, produits, coûts et bénéfice."],["المالك / الأدمين","كيشوف كلشي: الإعدادات، المنتوجات، المصاريف والربح."]],
+  ["phone","#00a862",[0,1],["Confirmation agent","Sees the order queue and the follow-up list only."],["Agent de confirmation","Voit seulement la file des commandes et la liste de relance."],["موظف التأكيد","كيشوف غير الطلبيات وليستة المتابعة."]],
+  ["box","#e8a317",[0,2],["Packaging worker","Sees confirmed orders and prints their shipping labels only."],["Préparateur de colis","Voit seulement les commandes confirmées et imprime leurs étiquettes."],["اللي كيغلّف","كيشوف غير الطلبيات المأكدة وكيطبع الليبلات ديالهم."]]
+];
+
+const INCL = [
+  ["Your own separate copy, hosted and looked after by us","Votre propre copie, hébergée et suivie par nous","نسخة ديالك بوحدك، مستضافة وكنتهلاو فيها حنا"],
+  ["Every feature on this page, for your whole team","Toutes les fonctionnalités de cette page, pour toute votre équipe","جميع المميزات اللي فهاد الصفحة، للفريق كامل"],
+  ["YouCan Ship integration","Intégration YouCan Ship","الربط مع YouCan Ship"],
+  ["Arabic, French and English","Arabe, français et anglais","بالعربية، الفرنسية والإنجليزية"]
+];
+
+const FAQ = [
+  [["Which stores and delivery companies are supported?","Today, orders arrive from your store hosted on Hostinger and are shipped with YouCan Ship. Shopify and YouCan store connections, and more Moroccan delivery companies, are on the way."],["Quelles boutiques et sociétés de livraison sont prises en charge ?","Aujourd'hui, les commandes arrivent de votre boutique hébergée chez Hostinger et partent avec YouCan Ship. Les connexions Shopify et YouCan, et d'autres sociétés de livraison marocaines, arrivent bientôt."],["شمن متاجر وشركات توصيل خدامين معاه؟","دابا، الطلبيات كتجي من المتجر ديالك اللي على Hostinger وكتصيفط مع YouCan Ship. الربط مع Shopify وYouCan، وشركات توصيل مغربية أخرى، جايين قريب."]],
+  [["Is my data safe?","Each seller gets a separate copy of CallMe with its own data, not a shared platform. Your team only sees what their role allows, so customer phone numbers and addresses stay with the people who need them."],["Mes données sont-elles en sécurité ?","Chaque vendeur a sa propre copie de CallMe avec ses propres données, pas une plateforme partagée. Chacun ne voit que ce que son rôle permet : les numéros et adresses des clients restent entre les bonnes mains."],["واش الداتا ديالي فالأمان؟","كل بياع عندو نسخة ديالو بوحدو من CallMe بالداتا ديالو، ماشي منصة مشتركة. وكل واحد فالفريق كيشوف غير داكشي اللي مسموح ليه، داكشي علاش النمرات والعناوين ديال الكليان كيبقاو غير عند اللي محتاجهم."]],
+  [["What happens if something breaks?","We host your copy ourselves, so we can see the problem and fix it fast. If you want guaranteed follow-up, take the optional yearly support and maintenance plan."],["Que se passe-t-il en cas de panne ?","Nous hébergeons votre copie nous-mêmes, donc nous voyons le problème et le corrigeons vite. Pour un suivi garanti, prenez le contrat annuel de support et maintenance en option."],["شنو يوقع إلا شي حاجة خسرات؟","حنا اللي مستضافين النسخة ديالك، داكشي علاش كنشوفو المشكل ونصلحوه دغيا. وإلا بغيتي متابعة مضمونة، كاينة باقة سنوية ديال الدعم والصيانة اختيارية."]],
+  [["Is it really just one payment?","Yes. You pay once for your copy. Setup, the yearly support plan and custom features are optional extras."],["C'est vraiment un seul paiement ?","Oui. Vous payez une fois votre copie. L'installation, le support annuel et les fonctionnalités sur mesure sont en option."],["واش بصح خلصة وحدة؟","إيه. كتخلص مرة وحدة على النسخة ديالك. التركيب، باقة الدعم السنوية والميزات الخاصة كلهم اختياريين."]],
+  [["Do I need technical skills?","No. We can install CallMe and connect your store for you as a paid setup. Your team just logs in and starts confirming."],["Faut-il des compétences techniques ?","Non. Nous pouvons installer CallMe et connecter votre boutique pour vous (installation payante). Votre équipe se connecte et commence à confirmer."],["واش خاصني نكون كنفهم فالتقنية؟","لا. نقدرو نركبو ليك CallMe ونربطو المتجر ديالك (التركيب بالخلاص). الفريق ديالك غير كيدخل وكيبدا يأكد."]],
+  [["Can I see it before I buy?","Yes. Book a free demo and we'll show you CallMe live, step by step."],["Puis-je le voir avant d'acheter ?","Oui. Réservez une démo gratuite et nous vous montrons CallMe en direct, étape par étape."],["نقدر نشوفو قبل ما نشري؟","إيه. احجز ديمو فابور ونوريوك CallMe مباشر، خطوة بخطوة."]]
+];
+
+const VOL = [["Under 20","Moins de 20","أقل من 20"],["20 – 50","20 – 50","20 – 50"],["50 – 150","50 – 150","50 – 150"],["More than 150","Plus de 150","كثر من 150"]];
+const MONTHS = [6,12,24,36];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang = "ar", months = 24;
+try { const s = localStorage.getItem("callme-lang"); if (s && s in L) lang = s; } catch (e) {}
+const t = k => (T[k] || [k])[L[lang]];
+const num = n => Math.round(n).toLocaleString(lang === "en" ? "en-US" : "fr-FR").replace(/ /g, " ");
+
+function queue() {
+  const k = [[t("kNew"),38],[t("kOk"),24],[t("kRate"),"63%"],[t("kShip"),21]];
+  const st = ["ok","na","cx","cb"];
+  return `<div class="kpis">${k.map(([a,b]) => `<div class="kpi"><small>${esc(a)}</small><strong>${b}</strong></div>`).join("")}</div>` +
+    ORDERS.map((o, n) => `<div class="ord${n === 0 ? " live" : ""}"><span class="pc" style="background:${o[5]}"></span>
+      <div><div class="who"><b><bdi>${esc(o[1])}</bdi></b><small><bdi>${o[0]} · ${esc(o[2])}</bdi></small><span class="tag ${o[3]}">${SRC[o[3]]}</span></div>
+      <div><span class="prod">${esc(o[4])}</span><span class="note">${esc(o[6][L[lang]])}</span></div><span class="ship">✓ ${esc(t("shipped"))}</span></div>
+      <div class="sts">${st.map(s => `<span class="st${n === 0 ? (s === "ok" ? " go" : "") : (s === o[7] ? " " + s : "")}">${esc(t(s))}</span>`).join("")}<span class="st wa">WhatsApp</span></div></div>`).join("");
+}
+
+function pic(kind) {
+  const i = L[lang];
+  if (kind === "orders") return ORDERS.map(o => `<div class="ord"><span class="pc" style="background:${o[5]}"></span><div><div class="who"><b><bdi>${esc(o[1])}</bdi></b><span class="tag ${o[3]}">${SRC[o[3]]}</span></div><span class="prod">${esc(o[4])}</span><span class="note">${esc(o[6][i])}</span></div><span></span></div>`).join("") +
+    `<div class="ord fake"><span class="pc" style="background:var(--slate)"></span><div><div class="who"><b>${esc(t("sFake"))}</b><small>UTM ✕</small></div></div><b style="font:700 20px var(--lat)">7</b></div>`;
+  if (kind === "confirm") {
+    const m = [`Hello Salma, this is Hanout Store. We received your order: Sérum argan, 2 + 1 free – 249 MAD. Can you confirm your address?`,
+      `Bonjour Salma, ici Hanout Store. Nous avons bien reçu votre commande : Sérum argan, 2 + 1 offert – 249 DH. Pouvez-vous confirmer votre adresse ?`,
+      `السلام سلمى، معاك Hanout Store. توصلنا بالطلبية ديالك: Sérum argan، 2 + 1 فابور – 249 درهم. واش تقدري تأكدي لينا العنوان؟`][i];
+    const fu = [["#1031 · Rachid M.",["No answer","Pas de réponse","ما جاوبش"]],["#1029 · Hajar E.",["Refused","Refusée","رفض"]],["#1024 · Omar T.",["Damaged","Endommagée","تخسرات"]]];
+    return `<div class="wa-h"><i>WA</i><bdi>Salma B.</bdi></div><div class="bub">${esc(m)}</div>
+      <div class="fu"><b>${esc(t("sFollow"))}</b>${fu.map(([a,b]) => `<div><bdi>${esc(a)}</bdi><span class="st ${b[0] === "Refused" ? "cx" : b[0] === "Damaged" ? "cb" : "na"}">${esc(b[i])}</span></div>`).join("")}</div>`;
+  }
+  if (kind === "labels") {
+    const lb = [["Sérum argan","#ff8a1f",199,"Casablanca"],["Sérum argan","#ff8a1f",249,"Rabat"],["Sérum argan","#ff8a1f",249,"Fès"],["Montre enfant","#7b5cff",349,"Tanger"]];
+    return `<div class="labels">${lb.map(l => `<div class="lab"><b><span class="pc" style="background:${l[1]}"></span>${esc(l[0])} · ${l[2]} ${esc(t("mad"))}</b><span class="bc"></span><small>YouCan Ship · ${esc(l[3])}</small></div>`).join("")}</div>
+      <div class="files"><span class="chip">labels.pdf</span><span class="chip">→ Google Drive</span><span class="chip">YouCan Ship ✓</span></div>`;
+  }
+  const d = [[t("kOk"),124],[["Delivered","Livrées","توصلو"][i],97],[["Cancelled","Annulées","تلغاو"][i],41],[["Returned","Retournées","رجعو"][i],18]];
+  const pl = [[["Revenue","Chiffre d'affaires","المداخيل"][i],24900],[["Product cost","Coût produit","ثمن المنتوج"][i],-7200],[["Shipping fees","Livraison","التوصيل"][i],-3150],[["Facebook + TikTok ads","Pub Facebook + TikTok","إشهار Facebook + TikTok"][i],-6800],[["Profit","Bénéfice","الربح"][i],7750]];
+  return `<div class="dash">${d.map(([a,b]) => `<div class="kpi"><small>${esc(a)}</small><strong>${b}</strong></div>`).join("")}</div>
+    <div class="meter"><div>${esc(t("kRate"))} · 63%<span><i style="width:63%"></i></span></div><div>${esc(["Delivery rate","Taux de livraison","نسبة التوصيل"][i])} · 78%<span><i style="width:78%"></i></span></div></div>
+    <div class="pl">${pl.map(([a,b]) => `<div><span>${esc(a)}</span><em dir="ltr">${b < 0 ? "−" : ""}${num(Math.abs(b))} ${esc(t("mad"))}</em></div>`).join("")}</div>
+    <p class="sample">${esc(["Sample figures, updated every 12 hours","Chiffres d'exemple, mis à jour toutes les 12 h","أرقام للمثال، كتتجدد كل 12 ساعة"][i])}</p>`;
+}
+
+function calc() {
+  const fee = Math.max(0, Number(document.getElementById("fee").value) || 0);
+  const other = fee * months, us = CONFIG.price, max = Math.max(other, us, 1);
+  document.getElementById("bElse").style.width = (other / max * 100) + "%";
+  document.getElementById("bUs").style.width = (us / max * 100) + "%";
+  document.getElementById("vElse").textContent = `${num(other)} ${t("mad")}`;
+  document.getElementById("vUs").textContent = `${num(us)} ${t("mad")}`;
+  const be = fee > 0 ? Math.ceil(us / fee) : 0, save = other - us;
+  const v = document.getElementById("verdict");
+  if (!fee) v.textContent = t("cNote");
+  else if (save > 0) v.textContent = [`You save ${num(save)} MAD over ${months} months. CallMe pays for itself in month ${be}.`, `Vous économisez ${num(save)} DH sur ${months} mois. CallMe est rentabilisé dès le mois ${be}.`, `غادي توفّر ${num(save)} درهم ف${months} شهر. CallMe كيرجع ليك فلوسو من الشهر ${be}.`][L[lang]];
+  else v.textContent = [`CallMe pays for itself in month ${be}, and every month after that is free.`, `CallMe est rentabilisé au mois ${be}, et chaque mois suivant est gratuit.`, `CallMe كيرجع ليك فلوسو فالشهر ${be}، ومن بعد كل شهر فابور.`][L[lang]];
+}
+
+function render() {
+  const i = L[lang], h = document.documentElement;
+  h.lang = lang; h.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = ["CallMe · Order confirmation for COD sellers","CallMe · Confirmation de commandes COD","CallMe · تأكيد طلبيات COD"][i];
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
+  document.querySelectorAll("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang));
+  document.getElementById("queue").innerHTML = queue();
+  document.getElementById("problems").innerHTML = PROBLEMS.map(p => `<div class="pb"><h3>${esc(p[i][0])}</h3><p>${esc(p[i][1])}</p></div>`).join("");
+  document.getElementById("steps").innerHTML = STEPS.map(s => `<li><span class="dot">${svg(s[0])}</span><h3>${esc(s[i + 1][0])}</h3><p>${esc(s[i + 1][1])}</p></li>`).join("");
+  document.getElementById("feats").innerHTML = FEATS.map(f => `<div class="feat"><div><h3 style="font-size:clamp(24px,2.6vw,32px)">${esc(f.t[i])}</h3><ul>${f.li.map(l => `<li>${esc(l[i])}</li>`).join("")}</ul></div><div class="pic">${pic(f.pic)}</div></div>`).join("");
+  document.getElementById("roles").innerHTML = ROLES.map(r => `<div class="role"><span class="av" style="background:${r[1]}">${svg(r[0])}</span><h3>${esc(r[i + 3][0])}</h3><p>${esc(r[i + 3][1])}</p><div class="perm">${PERMS.map((p, n) => `<span class="${r[2].includes(n) ? "" : "off"}">${esc(p[i])}</span>`).join("")}</div></div>`).join("");
+  document.getElementById("incl").innerHTML = INCL.map(x => `<li>${esc(x[i])}</li>`).join("");
+  document.getElementById("amt").textContent = num(CONFIG.price);
+  document.getElementById("months").innerHTML = MONTHS.map(m => `<button type="button" data-m="${m}" aria-pressed="${m === months}">${m} ${esc(t("months"))}</button>`).join("");
+  document.getElementById("qs").innerHTML = FAQ.map((q, n) => `<details${n === 0 ? " open" : ""}><summary>${esc(q[i][0])}</summary><p>${esc(q[i][1])}</p></details>`).join("");
+  document.getElementById("fVol").innerHTML = VOL.map(v => `<option>${esc(v[i])}</option>`).join("");
+  const left = Math.max(0, CONFIG.founderSeats - CONFIG.founderTaken);
+  document.getElementById("seats").innerHTML = Array.from({length: CONFIG.founderSeats}, (_, n) => `<div class="seat">${n < CONFIG.founderTaken ? "✓" : svg("store")}</div>`).join("");
+  document.querySelector('[data-t="foTitle"]').textContent = [`We're looking for our first ${CONFIG.founderSeats} sellers (${left} spots left)`, `Nous cherchons nos ${CONFIG.founderSeats} premiers vendeurs (${left} places restantes)`, `كنقلبو على أول ${CONFIG.founderSeats} ديال البياعة (باقي ${left} بلايص)`][i];
+  calc();
+}
+
+document.querySelector(".langs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  lang = b.dataset.l;
+  try { localStorage.setItem("callme-lang", lang); } catch (err) {}
+  render();
+});
+document.getElementById("months").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  months = Number(b.dataset.m);
+  document.querySelectorAll("#months button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  calc();
+});
+document.getElementById("fee").addEventListener("input", calc);
+
+const wa = CONFIG.whatsapp;
+document.getElementById("waShow").textContent = "+" + wa.replace(/^(\d{3})(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/, "$1 $2 $3 $4 $5 $6");
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("fName").value.trim(), phone = document.getElementById("fPhone").value.trim();
+  const store = document.getElementById("fStore").value.trim(), vol = document.getElementById("fVol").value;
+  const err = document.getElementById("err"), ready = document.getElementById("ready");
+  if (!name || phone.replace(/\D/g, "").length < 8) { err.textContent = t("fErr"); ready.classList.remove("show"); return; }
+  err.textContent = "";
+  const msg = [t("waMsg"), `${t("fName")}: ${name}`, `${t("fPhone")}: ${phone}`, store && `${t("fStore")}: ${store}`, `${t("fVol")}: ${vol}`].filter(Boolean).join("\n");
+  document.getElementById("waLink").href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+  ready.classList.add("show");
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+render();
+
+// One motion: the top order gets confirmed and sent to the delivery company
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const live = () => document.querySelector("#queue .live");
+if (reduce) { const o = live(); if (o) o.classList.add("flip"); }
+else setTimeout(() => { const o = live(); if (o) o.classList.add("flip"); }, 1400);
+document.querySelector(".langs").addEventListener("click", () => { const o = live(); if (o) o.classList.add("flip"); });
+}
+</script>
+</body>
+</html>
