@@ -1,0 +1,5 @@
+public_html/app/config.php
+public_html/app/.schema-v1
+*.sqlite
+arthrosoin-private/
+public_html/assets/img/photos/*.jpg

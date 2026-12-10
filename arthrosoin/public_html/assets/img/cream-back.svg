@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Applying the cream to the lower back"><defs>
+<linearGradient id="bone" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#e7dcc3"/><stop offset=".35" stop-color="#fbf6ea"/>
+  <stop offset=".7" stop-color="#f3ead6"/><stop offset="1" stop-color="#d9caa8"/>
+</linearGradient>
+<pattern id="spongy" width="14" height="14" patternUnits="userSpaceOnUse">
+  <circle cx="4" cy="4" r="1.6" fill="#d8c9a6" opacity=".55"/><circle cx="11" cy="9" r="1.1" fill="#d8c9a6" opacity=".45"/>
+</pattern>
+<linearGradient id="cart" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#bfe3ff"/><stop offset=".5" stop-color="#7cc2f2"/><stop offset="1" stop-color="#4b9fe0"/>
+</linearGradient>
+<linearGradient id="lig" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#e9eef3"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd8e2"/>
+</linearGradient>
+<pattern id="fibre" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(80)">
+  <line x1="0" y1="0" x2="0" y2="8" stroke="#b9c5d3" stroke-width="1.2" opacity=".7"/>
+</pattern>
+<linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#f08a84"/><stop offset="1" stop-color="#b9354a"/>
+</linearGradient>
+<pattern id="striae" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(70)">
+  <line x1="0" y1="0" x2="0" y2="9" stroke="#fff" stroke-width="1" opacity=".35"/>
+</pattern>
+<radialGradient id="fluid" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#7fe7ff" stop-opacity=".85"/><stop offset="1" stop-color="#7fe7ff" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="hurt" cx=".5" cy=".5" r=".5">
+  <stop offset="0" stop-color="#ff5a1f" stop-opacity=".85"/><stop offset=".45" stop-color="#ff8a3d" stop-opacity=".45"/>
+  <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="halo" cx=".5" cy=".45" r=".55">
+  <stop offset="0" stop-color="#e8f4ff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+</radialGradient>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0b2a5b" flood-opacity=".18"/>
+</filter>
+
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#b9805c"/><stop offset=".4" stop-color="#dcaa86"/><stop offset=".75" stop-color="#d39d78"/><stop offset="1" stop-color="#a8704e"/>
+</linearGradient>
+<radialGradient id="creamg" cx=".35" cy=".3" r=".7">
+  <stop offset="0" stop-color="#e9f6ff"/><stop offset=".45" stop-color="#9fd3f7"/><stop offset="1" stop-color="#5aa9e6"/>
+</radialGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+  <path d="M0,0 L10,5 L0,10 Z" fill="#1565c0"/>
+</marker>
+</defs><rect width="600" height="720" fill="#f3f8fd"/><circle cx="300" cy="360" r="290" fill="#fff"/><path d="M120,40 C170,10 430,10 480,40 C520,60 520,140 500,240 C488,320 480,400 488,480 L500,620 L100,620 L112,480 C120,400 112,320 100,240 C80,140 80,60 120,40 Z" fill="url(#skin)" filter="url(#shadow)"/><path d="M300,40 C298,200 298,380 300,600" stroke="#9c6747" stroke-width="4" fill="none" opacity=".35"/><path d="M180,160 C220,190 250,200 280,200 M420,160 C380,190 350,200 320,200" stroke="#9c6747" stroke-width="3" fill="none" opacity=".3"/><path d="M92,600 L508,600 L512,720 L88,720 Z" fill="#1d3557"/><path d="M92,600 L508,600" stroke="#0f223d" stroke-width="6"/><ellipse cx="300" cy="470" rx="150" ry="80" fill="url(#hurt)" opacity=".45"/><g transform="translate(250,460) scale(1.2)"><path d="M-26,8 C-30,-8 -14,-20 0,-18 C16,-22 32,-8 26,8 C22,20 -20,22 -26,8 Z" fill="url(#creamg)" stroke="#4f9bd6" stroke-width="1.5"/><path d="M-12,-8 C-6,-13 4,-13 10,-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></g><g transform="translate(350,470) scale(1.15)"><path d="M-26,8 C-30,-8 -14,-20 0,-18 C16,-22 32,-8 26,8 C22,20 -20,22 -26,8 Z" fill="url(#creamg)" stroke="#4f9bd6" stroke-width="1.5"/><path d="M-12,-8 C-6,-13 4,-13 10,-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></g><g transform="translate(300,520) scale(0.9)"><path d="M-26,8 C-30,-8 -14,-20 0,-18 C16,-22 32,-8 26,8 C22,20 -20,22 -26,8 Z" fill="url(#creamg)" stroke="#4f9bd6" stroke-width="1.5"/><path d="M-12,-8 C-6,-13 4,-13 10,-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/></g><path d="M171.1,467.8 A70,70 0 0 1 305.8,456.1" fill="none" stroke="#1565c0" stroke-width="5" stroke-linecap="round" marker-end="url(#arr)"/><path d="M294.2,456.1 A70,70 0 0 1 428.9,467.8" fill="none" stroke="#1565c0" stroke-width="5" stroke-linecap="round" marker-end="url(#arr)"/></svg>
