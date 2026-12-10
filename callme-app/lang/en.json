@@ -1,0 +1,16 @@
+{
+  "reason.by_mistake": "Ordered by mistake",
+  "reason.not_needed": "No longer needed",
+  "reason.other": "Other",
+  "reason.price": "Price",
+  "reason.wrong_number": "Wrong number",
+  "risk.blacklisted": "Blacklisted phone",
+  "risk.bot": "Bot (trap field filled)",
+  "risk.duplicate": "Duplicate of",
+  "risk.invalid_phone": "Invalid phone number",
+  "risk.no_tracking": "No UTM and no click ID",
+  "role.admin": "Admin / Manager",
+  "role.agent": "Confirmation agent",
+  "role.owner": "Owner",
+  "role.packer": "Packer"
+}
