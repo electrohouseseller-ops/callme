@@ -1,0 +1,25 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Almarai', ui-sans-serif, system-ui, sans-serif;
+}
+
+[x-cloak] { display: none !important; }
+
+@layer components {
+    .btn { @apply inline-flex items-center justify-center gap-1 rounded-lg px-4 py-2 text-sm font-bold transition disabled:opacity-50; }
+    .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
+    .btn-light { @apply bg-white text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50; }
+    .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+    .input { @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none; }
+    .label { @apply mb-1 block text-sm font-bold text-slate-700; }
+    .card { @apply rounded-xl bg-white shadow-sm ring-1 ring-slate-200; }
+    .table { @apply w-full text-sm; }
+    .table th { @apply bg-slate-50 px-3 py-2 text-start font-bold text-slate-600; }
+    .table td { @apply border-t border-slate-100 px-3 py-2 align-top; }
+}
